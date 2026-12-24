@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SealSense phone</title>
+<meta name="theme-color" content="#ffc70a">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../site/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site/css/site.css">
+<style>
+  body { min-height: 100dvh; }
+  .phone { max-width: 520px; margin: 0 auto; padding: 14px 16px 40px; display: grid; gap: 16px; }
+  .phone .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .phone canvas { width: 100%; display: block; }
+  .pad { display: grid; place-items: center; align-content: center; gap: 6px; min-height: 40dvh; background: var(--mark); border: 2px solid #000; text-align: center; padding: 18px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+  .pad b { font-size: 1.5rem; font-weight: 800; font-stretch: 88%; line-height: 1.1; }
+  .pad.shut { background: #000; color: #fff; }
+  .big { min-height: 76px; font-size: 1.15rem; flex-direction: column; gap: 2px; }
+  .big small { font-weight: 450; }
+</style>
+</head>
+<body>
+<main class="phone" id="main"><p>Loading…</p></main>
+<script type="module" src="../site/js/courier.js"></script>
+</body>
+</html>

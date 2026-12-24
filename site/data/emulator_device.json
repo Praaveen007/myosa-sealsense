@@ -1,0 +1,6 @@
+{
+ "note": "Throw-away key of a seal that only ever existed in the ESP32 emulator. Public on purpose, so that anyone can check emulator.log.",
+ "device": "af5570f5",
+ "pubkey": "04f330aaa55ba6ee29abdb1103afbbb1e7e02a59d979dab0e828bd1ed6247fd917882cbaf00fb6b4de3eefb00df4d477d1acb497e9eef3af7b458ce8ccf01b927e",
+ "hmac_key": "13a76c17dfffe433d66e205a3fee9bfad7c7591cb685ad5da88fbf37498411b4"
+}

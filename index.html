@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SealSense, a seal that keeps its own proof</title>
+<meta name="description" content="An electronic seal for evidence and medicine boxes. It notices when the box is opened, dropped or warmed, and signs every event so that nobody can change the log later. Try it in the browser.">
+<meta name="theme-color" content="#ffc70a">
+<meta property="og:title" content="SealSense: open the box, then try to hide it">
+<meta property="og:description" content="An electronic seal that signs everything that happens to an evidence box. Try it in the browser.">
+<meta property="og:image" content="https://praaveen007.github.io/myosa-sealsense/site/img/cover.jpg">
+<link rel="icon" href="site/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="site/vendor/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="head">
+  <a class="brand" href="#start">SealSense</a>
+  <nav class="tabs" aria-label="Pages"></nav>
+  <button class="now" type="button" title="The seal you are looking at" onclick="location.hash = 'track'"></button>
+</header>
+<main id="main"><noscript><div class="wrap part"><h2>This page needs JavaScript.</h2><p>It runs the seal's own code in your browser. The report is also in <a href="https://github.com/Praaveen007/myosa-sealsense">the repository</a>.</p></div></noscript></main>
+<footer class="foot"><div class="wrap two">
+  <p>SealSense by team ByteForge: Praaveen Hari G S and Indra Priyadharshani M G, mentored by Dr. Harikumar Rajaguru, Bannari Amman Institute of Technology, Sathyamangalam. Made for MYOSA 7.0, IEEE Sensors Council.</p>
+  <p>Code, drawings and tests: <a href="https://github.com/Praaveen007/myosa-sealsense">github.com/Praaveen007/myosa-sealsense</a><br>MIT licence. The demo runs entirely in your browser.</p>
+</div></footer>
+<script type="module" src="site/js/app.js"></script>
+</body>
+</html>
