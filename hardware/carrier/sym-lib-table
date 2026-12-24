@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "SealSense")(type "KiCad")(uri "${KIPRJMOD}/SealSense.kicad_sym")(options "")(descr "ESP32 board"))
+)

@@ -1,0 +1,39 @@
+# Carrier board
+
+A circuit board that replaces the breadboard. The ESP32 plugs into two sockets, and every sensor gets its own plug.
+
+**Nobody has built this board yet.** It has been drawn and checked by computer only: KiCad's rule check finds no errors, and the board matches the circuit diagram pin by pin. Get the seal working on the breadboard first.
+
+![The carrier board with its parts](../../site/img/carrier.webp)
+
+| File | What it is |
+| --- | --- |
+| `sealsense-carrier-gerbers.zip` | Upload this to a board maker |
+| `sealsense-carrier-schematic.pdf` | Circuit diagram |
+| `parts.csv` | What to buy, and where each part goes |
+| `sealsense-carrier.kicad_pro` | The project, for KiCad 7 or newer |
+
+## Order it
+
+Two layers, 99 x 54 mm, 1.6 mm thick, any colour. The thinnest track is 0.4 mm and the smallest hole 0.4 mm, so an ordinary cheap board service will do.
+
+## Build it
+
+1. **Measure your ESP32 board.** Take the distance from the middle of one pin to the middle of the pin opposite. It is either 22.86 mm or 25.4 mm. The board has a row of holes for each. Use the one that fits and leave the other empty.
+2. **Solder the flat parts first:** resistors, then the diode with its stripe at K, then the two small capacitors.
+3. **Pin headers and white sockets next.** Plug the ESP32 into its two sockets while you solder them, so that they stand straight. Then pull it out again.
+4. **Round capacitors last.** The long leg goes to +.
+5. **Leave the places with a \* empty:** R4, R5, C5 and U2. They are for a secure key chip in a later version, and for sensor boards without pull-ups of their own.
+
+## Before you switch it on
+
+1. Leave the ESP32 out. Set a multimeter to beep and touch GND and 3V3, then GND and 5V. Neither may keep beeping.
+2. Set the booster to 5.0 V, check + and - on its cable, and plug it in. Between 5V and GND there must be 4.6 to 4.9 V, because the diode takes a little.
+3. Unplug the booster. Put the ESP32 in with its USB socket to the left and connect the USB cable.
+4. Connect the sensors one at a time. **Go by the names, not by the order of the pins:** sensor boards don't agree on the order. Type `CHECK` after each one.
+
+The battery with its fuse, charger, power switch and booster is not on this board.
+
+## In the printed box
+
+The board takes less floor than the breadboard, and the ESP32 stands about 6 mm higher. Put it on four 5 mm spacers and tape those to the floor. The USB socket points to the left. The box was drawn for the breadboard, so try the fit before you glue anything, above all the space between the CLOCK plug and the back of the screen.

@@ -228,6 +228,14 @@ table { border-collapse: collapse; width: 100%; }
 .term { font: 500 .84rem/1.55 var(--mono); background: #0b0d10; color: #e9eef7; padding: 12px 14px; height: 190px; overflow: auto; white-space: pre-wrap; word-break: break-all; border-radius: 4px; }
 .term .out { color: var(--mark); }
 
+/* ---------- carrier board */
+.carrier { display: grid; grid-template-columns: minmax(0, 8fr) minmax(280px, 4fr); gap: var(--gap); align-items: start; margin-top: 24px; }
+.board { position: sticky; top: 72px; background: #fff; }
+.board img { display: block; width: 100%; }
+.board i { position: absolute; border: 4px solid var(--mark); border-radius: 5px; box-shadow: 0 0 0 2px #000, inset 0 0 0 2px #000; }
+.carrier .partlist { margin-top: 10px; }
+.partlist .d { display: block; font-weight: 400; font-size: .95rem; }
+
 /* ---------- report */
 .doc { max-width: 860px; }
 .doc h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); } .doc h2 { margin: 1.8em 0 .5em; } .doc h3 { margin: 1.6em 0 .4em; } .doc p, .doc ul, .doc ol { margin: .7em 0; }
@@ -250,6 +258,7 @@ table { border-collapse: collapse; width: 100%; }
   .hero .view { order: -1; height: min(52vh, 420px); min-height: 300px; margin: 0 calc(-1 * var(--gap)); }
   .hero .words { padding: 6px 0 30px; }
   .track, .attacks, .model { grid-template-columns: minmax(0, 1fr); }
+  .carrier { display: block; } .carrier h3 { margin-top: 18px; }
   .result { position: static; }
   .model .view { height: min(60vh, 460px); min-height: 320px; margin: 0 calc(-1 * var(--gap)); border-left: 0; border-right: 0; }
 }
@@ -260,7 +269,7 @@ table { border-collapse: collapse; width: 100%; }
   .now { margin-left: auto; font-size: .9rem; } .now .who { display: none; }
   .tabs { order: 3; flex: 1 0 100%; margin: 0 -14px; padding: 0 6px; }
   .tabs a { padding: 9px 9px 10px; }
-  html { scroll-padding-top: 104px; }
+  html { scroll-padding-top: 104px; } .board { top: 92px; }
   .toc { columns: 1; }
   .form.cards thead { display: none; } .form.cards tr { display: block; border-bottom: 1px solid #000; padding: 12px 0; } .form.cards th, .form.cards td { display: block; width: auto; border: 0; padding: 2px 0; }
   .form.cards td[data-t]::before { content: attr(data-t); display: block; font-weight: 640; margin-top: 6px; }

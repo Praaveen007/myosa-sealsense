@@ -1,7 +1,7 @@
 // Written by tools/make_offline.py. Don't edit.
 // New files come from the network. If there is no network, or it takes more than
 // 4 seconds, the copy from the last visit is used.
-const NAME = 'sealsense-f1e769bb512d';
+const NAME = 'sealsense-7fa127c3afee';
 const FILES = [
   'index.html',
   'manifest.webmanifest',
@@ -13,6 +13,8 @@ const FILES = [
   'site/data/emulator_device.json',
   'site/data/route.json',
   'site/data/wires.json',
+  'site/img/carrier.webp',
+  'site/img/icon-512.png',
   'site/img/icon.svg',
   'site/img/lid-card.webp',
   'site/js/app.js',
@@ -38,6 +40,7 @@ const FILES = [
   'site/js/pages/track.js',
   'site/js/session.js',
   'site/js/source.js',
+  'site/js/ui/carrier.js',
   'site/js/ui/chart.js',
   'site/js/ui/dom.js',
   'site/js/ui/map.js',

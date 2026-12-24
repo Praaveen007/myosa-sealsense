@@ -1,0 +1,15 @@
+﻿Quantity,Part,Places on the board,What for,Fit it now
+1,"Resistor 10 kΩ, 0.25 W",R1,Pull-up of the lid switch,yes
+1,"Resistor 1 kΩ, 0.25 W",R2,Protects the input of the lid switch,yes
+1,"Resistor 220 Ω, 0.25 W",R3,Limits the current of the LED,yes
+1,Schottky diode 1N5819,D1,"Keeps USB power out of the booster, and stops a 5 V cable that is the wrong way round",yes
+2,"Ceramic capacitor 100 nF, 5 mm between the legs","C1, C3","C1 for the lid switch, C3 for the sensors",yes
+1,"Electrolytic capacitor 100 µF, 16 V, up to 6.3 mm wide",C2,Buffer for the radio,yes
+1,"Electrolytic capacitor 10 µF, 16 V, up to 5 mm wide",C4,Buffer for the sensors,yes
+1,"Pin header, 2.54 mm, 40 pins, cut into 4 x 4, 1 x 5, 1 x 3 and 1 x 2","J1 to J5, J7, J8","Sensors, screen, buzzer, LED",yes
+2,"JST-XH socket, 2 pins, straight (B2B-XH-A), with a matching cable","J6, J9","Lid switch, 5 V from the booster",yes
+2,"Female header, 2.54 mm, 19 holes (cut from 20)",U1,The ESP32 plugs in here,yes
+4,Plastic spacer M3 x 5 mm with screws,H1 to H4,Keep the pins off the floor of the box,yes
+2,Resistor 4.7 kΩ,"R4, R5",I2C pull-ups. The sensor boards bring their own,no
+1,ATECC608B-SSHDA,U2,Secure key chip for a later version. The firmware does not use it yet,no
+1,Ceramic capacitor 100 nF,C5,For U2,no

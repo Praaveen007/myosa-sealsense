@@ -26,3 +26,5 @@ Everything is a common module that shops in India sell. Buy the exact type where
 | DS3231 clock module (not needed) | Keeps the time through a power cut | Goes on the same four wires. AD0 of the MPU6050 must then be at 3.3 V |
 
 These are the same sensors as in the MYOSA Mini IoT kit, so the firmware also runs with the kit's boards. There, the buzzer is on GPIO 12: change `PIN_BUZZER` in `config.h`.
+
+The breadboard can later be replaced by our own circuit board. Its parts are in [`hardware/carrier/parts.csv`](../hardware/carrier/parts.csv).

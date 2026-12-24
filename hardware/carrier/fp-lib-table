@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "SealSense")(type "KiCad")(uri "${KIPRJMOD}/SealSense.pretty")(options "")(descr "ESP32 board"))
+)

@@ -20,12 +20,13 @@ Made for MYOSA 7.0 (IEEE Sensors Council, IEEE APSCON 2027) by team ByteForge: P
 | [`docs/parts.md`](docs/parts.md) | Parts |
 | `firmware/` | ESP32 program, sensor test, ready-made files |
 | `cad/` | Print files, labels, STEP files |
+| [`hardware/carrier/`](hardware/carrier/) | A circuit board that replaces the breadboard later |
 | `verifier/` | Python tools for a laptop without internet |
 | `tests/` | `sh tests/run_tests.sh` |
 
 ## Status, 24 December 2026
 
-The firmware compiles and passes 50 checks in Espressif's ESP32 emulator, with sensor values typed in. The box is drawn and ready to print. The real board has not been tested yet, so sensor limits, battery life and radio range are still unmeasured.
+The firmware compiles and passes 50 checks in Espressif's ESP32 emulator, with sensor values typed in. The box is drawn and ready to print. A circuit board for a later version is drawn too, but not built. The real seal has not been tested yet, so sensor limits, battery life and radio range are still unmeasured.
 
 ## The website on your own computer
 
