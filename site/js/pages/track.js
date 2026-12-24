@@ -5,7 +5,7 @@ import { headline, EV, location as placeOf, timeText, TITLES, describe, personOf
 import { hex, utf8 } from '../core/bytes.js';
 import { sha256 } from '../core/sha256.js';
 import { BoardSource, FileSource, PhoneSource, WifiSource, readKeyFile } from '../source.js';
-import { BROKERS, newSecret } from '../links/channel.js';
+import { FIRST, newSecret } from '../links/channel.js';
 import { UsbLink } from '../links/usb.js';
 import { BleLink } from '../links/ble.js';
 import { lineChart } from '../ui/chart.js';
@@ -59,7 +59,7 @@ export default function track(app) {
     clearInterval(how.timer);
     const src = app.source?.kind === 'phone' ? app.source : null, state = h('p.say', { role: 'status' }), box = h('div');
     fill(how, h('p.small', 'Scan the code with a phone. The phone becomes the seal: shake it, drop it on a cushion, or tip it over, and the signed records arrive here. It can also carry the records of the real box.'), box, state);
-    const link = (secret, b) => `${new URL('courier/', document.baseURI)}#k=${secret}${b === 'emqx' ? '' : '&b=' + b}`;
+    const link = (secret, b) => `${new URL('courier/', document.baseURI)}#k=${secret}${b === FIRST ? '' : '&b=' + b}`;
     const showCode = (secret, b) => fill(box, h('div.row', { style: 'align-items:flex-start; gap:22px' }, qr(link(secret, b), 'QR code to open the phone page'), h('div.stack', { style: 'flex:1 1 260px' }, h('p', h('b', 'The secret is in the QR code, after the # sign.'), ' It never goes to a web server. Records travel through a public message broker, but encrypted, so the broker sees neither the place nor the events.'), h('p.small', 'No second device? ', a(link(secret, b), 'Open the phone page in a new window'), '.'))));
     phoneSays = state;
     if (src) { showCode(src.ch.secret, src.ch.broker); return; }
@@ -81,9 +81,9 @@ export default function track(app) {
 
   function wifi() {
     clearInterval(how.timer);
-    const ids = Object.keys(saved.all()), state = h('p.say', { role: 'status' }), sel = h('select', { 'aria-label': 'Seal' }, ids.map((i) => h('option', { value: i }, 'Seal ' + i))), br = h('select', { 'aria-label': 'Broker' }, Object.entries(BROKERS).map(([k, b]) => h('option', { value: k }, b.name)));
+    const ids = Object.keys(saved.all()), state = h('p.say', { role: 'status' }), sel = h('select', { 'aria-label': 'Seal' }, ids.map((i) => h('option', { value: i }, 'Seal ' + i)));
     fill(how, h('p.small', 'The real seal sends its records over Wi-Fi to a public message broker, and this page picks them up anywhere in the world. Set the seal\'s Wi-Fi under ', a('#build', 'Build it'), '.'),
-      ids.length ? h('div.row', h('div', sel), h('div', br), btn('Listen', tell(state, async () => { state.textContent = 'Connecting…'; await app.use(() => WifiSource.create(app, sel.value, br.value)); map?.clear(); return 'Listening. The seal reports every 3 seconds while it has Wi-Fi.'; }))) : h('p.note', 'No seal is enrolled in this browser yet.'), state);
+      ids.length ? h('div.row', h('div', sel), btn('Listen', tell(state, async () => { state.textContent = 'Connecting…'; await app.use(() => WifiSource.create(app, sel.value)); map?.clear(); return 'Listening. The seal reports every 3 seconds while it has Wi-Fi.'; }))) : h('p.note', 'No seal is enrolled in this browser yet.'), state);
   }
 
   function file() {

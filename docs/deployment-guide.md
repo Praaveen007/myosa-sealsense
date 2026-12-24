@@ -37,7 +37,7 @@ Give the sensor boards 3.3 V, never 5 V.
 
 If "Failed to connect" appears, hold the BOOT button on the board while the upload starts.
 
-**Check:** the Serial Monitor (115200 baud) shows `SealSense 2.2.0 starts`, then `first boot: generating keys`, `random numbers tested`, and `ready, device` with the number of your seal.
+**Check:** the Serial Monitor (115200 baud) shows `SealSense 2.2.1 starts`, then `first boot: generating keys`, `random numbers tested`, and `ready, device` with the number of your seal.
 
 ## 3. Check every sensor
 

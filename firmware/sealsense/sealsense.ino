@@ -976,8 +976,8 @@ static void netTask(void *)
             xSemaphoreGive(netLock);
             mqtt.disconnect();
             mqtt.setServer(host, port);
-            WiFi.disconnect();
-            if (ssid[0]) WiFi.begin(ssid, pass[0] ? pass : NULL);
+            if (ssid[0]) { WiFi.mode(WIFI_STA); WiFi.disconnect(); WiFi.begin(ssid, pass[0] ? pass : NULL); }
+            else if (USE_BLE) WiFi.mode(WIFI_OFF);         /* no network set: save the battery */
             lastWifi = millis(); lastMqtt = millis() - 5000;
         }
         if (!ssid[0] || WiFi.status() != WL_CONNECTED) {
@@ -1398,8 +1398,10 @@ void setup()
     netLock = xSemaphoreCreateMutex();
     logged = pubNext = chain.next_counter;          /* the control room asks for older ones */
     if (LittleFS.exists(CKPT_PATH)) { File f = LittleFS.open(CKPT_PATH, FILE_READ); signatures = sigNext = f ? f.size() / 68 : 0; if (f) f.close(); }
-    WiFi.mode(WIFI_STA);
+#if !USE_BLE
+    WiFi.mode(WIFI_STA);                            /* some radio has to feed the random numbers */
     radioOn = true;
+#endif
     mqtt.setBufferSize(512);
     mqtt.setSocketTimeout(5);
     mqtt.setCallback(onMqtt);

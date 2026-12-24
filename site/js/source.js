@@ -7,7 +7,7 @@ import { commandToken, parseLog, parseRecord, personHash } from './core/seal.js'
 import { hmacKey } from './core/sha256.js';
 import { stepOf } from './core/otp.js';
 import { saved } from './session.js';
-import { Channel, anyBroker } from './links/channel.js';
+import { Channel, everyBroker } from './links/channel.js';
 
 // The simulated seal keeps its key in this browser, so that a phone that has
 // scanned its QR code goes on showing the right opening codes after a reload.
@@ -103,6 +103,7 @@ export class PhoneSource {
   static async create(app, secret, broker) {
     const s = new PhoneSource(); s.app = app; s.ch = new Channel(secret, 'room'); s.ids = new Set();
     s.ch.addEventListener('message', (e) => s.receive(e.detail));
+    s.ch.addEventListener('another', () => s.ch.send({ t: 'who' }));
     await s.ch.open(broker);
     s.ch.send({ t: 'who' });
     return s;
@@ -150,19 +151,20 @@ export class WifiSource {
   kind = 'wifi';
   actions = {};                                          // the network can only ask for records, never change the seal
 
-  static async create(app, id, broker) {
+  static async create(app, id) {
     const device = saved.get(id);
     if (!device?.hmac_key) throw new Error('This browser does not have the key of this seal. Enrol it under Build it, or add its key file.');
-    const s = new WifiSource(); s.label = 'Seal ' + id + ' over Wi-Fi';
-    const { mqtt } = await anyBroker(broker); s.mqtt = mqtt;
-    app.session.clear(device, s);
+    const s = new WifiSource(), topic = `sealsense/${id}/`; s.label = 'Seal ' + id + ' over Wi-Fi';
     const text = (b) => { try { return JSON.parse(new TextDecoder().decode(b)); } catch { return {}; } };
-    mqtt.subscribe(`sealsense/${id}/rec`, (b) => { const m = text(b); if (m.rec) try { app.session.add(parseRecord(unhex(m.rec), unhex(m.tag))); } catch { /* not a record */ } });
-    mqtt.subscribe(`sealsense/${id}/ckpt`, (b) => { const m = text(b); if (/^[0-9a-f]{128}$/.test(m.sig ?? '')) app.session.sign(m.ctr, unhex(m.sig)); });
-    mqtt.subscribe(`sealsense/${id}/live`, (b) => { const m = text(b); if (!m.st) return; app.session.setLive({ ...m, last: app.session.recs.at(-1)?.code }); if (app.session.missing <= m.n && Date.now() - (s.asked ?? 0) > 4000) { s.asked = Date.now(); mqtt.publish(`sealsense/${id}/cmd`, 'SYNC ' + app.session.missing); } });
+    app.session.clear(device, s);
+    s.links = await everyBroker((mqtt) => {
+      mqtt.subscribe(topic + 'rec', (b) => { const m = text(b); if (m.rec) try { app.session.add(parseRecord(unhex(m.rec), unhex(m.tag))); } catch { /* not a record */ } });
+      mqtt.subscribe(topic + 'ckpt', (b) => { const m = text(b); if (/^[0-9a-f]{128}$/.test(m.sig ?? '')) app.session.sign(m.ctr, unhex(m.sig)); });
+      mqtt.subscribe(topic + 'live', (b) => { const m = text(b); if (!m.st) return; app.session.setLive({ ...m, last: app.session.recs.at(-1)?.code }); if (app.session.missing <= m.n && Date.now() - (s.asked ?? 0) > 4000) { s.asked = Date.now(); mqtt.publish(topic + 'cmd', 'SYNC ' + app.session.missing); } });
+    });
     return s;
   }
-  close() { this.mqtt.close(); }
+  close() { this.links?.close(); }
 }
 
 // ---------------------------------------------------------------- a log file

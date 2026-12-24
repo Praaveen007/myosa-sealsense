@@ -12,7 +12,7 @@ import { drawOled } from './ui/oled.js';
 import { btn, fill, h, logLine, stamp, tell } from './ui/dom.js';
 import { metres } from './core/trip.js';
 
-const main = document.querySelector('main'), at = new URLSearchParams(location.hash.slice(1)), secret = at.get('k'), broker = at.get('b') ?? 'emqx';
+const main = document.querySelector('main'), at = new URLSearchParams(location.hash.slice(1)), secret = at.get('k'), broker = at.get('b');
 const top = h('div.top', h('b', { style: 'font-weight:820;font-stretch:88%;font-size:1.2rem' }, 'SealSense'), h('span.small', 'not connected'));
 const line = top.lastChild;
 

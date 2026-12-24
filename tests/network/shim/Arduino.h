@@ -78,7 +78,10 @@ inline void configTime(long, int, const char *) {}
 
 /* ---- Wi-Fi: only on and off */
 #define WL_CONNECTED 3
+#define WIFI_STA 1
+#define WIFI_OFF 0
 struct FakeWifi { std::atomic<bool> air{true}, joined{false}; std::atomic<int> begins{0};
+    void mode(int m) { if (!m) joined = false; }
     void begin(const char *, const char *) { begins++; joined = air.load(); }
     void disconnect() { joined = false; }
     int status() { if (!air) joined = false; return joined ? WL_CONNECTED : 6; }

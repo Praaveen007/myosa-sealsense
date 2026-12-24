@@ -2,7 +2,7 @@
 app.py - SealSense verifier dashboard (Flask)
 
   python app.py                          # http://localhost:5000
-  python app.py --mqtt broker.emqx.io    # also receive live records from seals
+  python app.py --mqtt broker.hivemq.com    # also receive live records from seals
 
 Live records arrive over MQTT (topic sealsense/<device>/rec and /ckpt). Anyone
 can send to a public broker, so only records of enrolled seals with a correct
@@ -204,7 +204,7 @@ def start_mqtt(host, port):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mqtt", help="MQTT broker address, e.g. broker.emqx.io")
+    ap.add_argument("--mqtt", help="MQTT broker address, e.g. broker.hivemq.com")
     ap.add_argument("--mqtt-port", type=int, default=1883)
     ap.add_argument("--port", type=int, default=5000)
     a = ap.parse_args()

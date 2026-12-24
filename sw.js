@@ -1,7 +1,7 @@
 // Written by tools/make_offline.py. Don't edit.
 // New files come from the network. If there is no network, or it takes more than
 // 4 seconds, the copy from the last visit is used.
-const NAME = 'sealsense-947baa5137cd';
+const NAME = 'sealsense-f1e769bb512d';
 const FILES = [
   'index.html',
   'manifest.webmanifest',

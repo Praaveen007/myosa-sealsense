@@ -1,4 +1,4 @@
-# Ready-made firmware 2.2.0
+# Ready-made firmware 2.2.1
 
 The website installs these files with one button (Build it, step 3). They were built from `firmware/sealsense` with the esp32 core 3.3.13, board "ESP32 Dev Module", partition scheme "Huge APP (3MB No OTA/1MB SPIFFS)", flash mode DIO, 40 MHz.
 

@@ -1,6 +1,6 @@
 # How SealSense works
 
-Team ByteForge, MYOSA 7.0 (IEEE Sensors Council, IEEE APSCON 2027). This document describes the firmware 2.2.0, the data formats, the cryptography, the checks and the limits. How to build one: [deployment-guide.md](deployment-guide.md).
+Team ByteForge, MYOSA 7.0 (IEEE Sensors Council, IEEE APSCON 2027). This document describes the firmware 2.2.1, the data formats, the cryptography, the checks and the limits. How to build one: [deployment-guide.md](deployment-guide.md).
 
 ## 1. What it has to do
 

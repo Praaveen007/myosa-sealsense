@@ -4,7 +4,7 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#define FW_VERSION        "2.2.0"
+#define FW_VERSION        "2.2.1"
 
 /* ---------- features ---------- */
 #ifdef SEAL_EMULATOR             /* tests/emulator: no radio, typed-in sensors */
@@ -29,7 +29,7 @@
  * written in the code. A phone hotspot works; only 2.4 GHz networks do. */
 #define WIFI_SSID         ""
 #define WIFI_PASS         ""
-#define MQTT_HOST         "broker.emqx.io"  /* public test broker              */
+#define MQTT_HOST         "broker.hivemq.com" /* public test broker           */
 #define MQTT_PORT         1883
 #define MQTT_USER         ""                /* for a private broker            */
 #define MQTT_PASS         ""

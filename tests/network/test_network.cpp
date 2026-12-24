@@ -16,6 +16,7 @@ extern "C" {
 #define MQTT_PASS ""
 #define MQTT_TOPIC_BASE "sealsense"
 #define NTP_SERVER "x"
+#define USE_BLE 1
 #define LOG_PATH "/seal.log"
 #define CKPT_PATH "/ckpt.log"
 static uint16_t brokerPort = 1884;
