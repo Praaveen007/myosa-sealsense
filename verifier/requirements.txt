@@ -1,0 +1,5 @@
+flask>=3.0
+paho-mqtt>=1.6
+pyserial>=3.5
+cryptography>=42
+bleak>=0.22
