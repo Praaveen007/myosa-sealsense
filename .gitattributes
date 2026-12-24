@@ -1,0 +1,6 @@
+* text=auto
+*.sh text eol=lf
+site/vendor/** linguist-vendored -text
+cad/** linguist-generated
+*.step text eol=lf
+firmware/release/SHA256SUMS.txt text eol=lf

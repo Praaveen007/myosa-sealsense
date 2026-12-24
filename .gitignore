@@ -1,0 +1,6 @@
+# secrets and live data - never commit
+verifier/devices.json
+verifier/demo_device.json
+verifier/logs/
+verifier/*.log
+__pycache__/
