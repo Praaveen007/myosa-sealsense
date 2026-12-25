@@ -24,6 +24,17 @@ const STATUS = [
   ['The electronics', 'All parts are here. Not yet tested together on the table, so sensor limits, battery life and radio range are still unmeasured.'],
 ];
 
+const FILM = [
+  'A box of medicine is on its way to a hospital. At night, somebody opens it, and closes it again. In the morning it looks untouched. And nobody can say what happened on the road.',
+  'It happens to evidence, too. In September 2026, India\'s Supreme Court set aside two convictions. Nobody could explain where the samples had been for five days.',
+  'SealSense is a small electronic seal. It travels inside the box, and writes down what happens to it. A light sensor looks into the closed box. It should be dark. A motion sensor notices knocks, falls, and tilting. A temperature sensor watches the 2 to 8 °C that many medicines need. A switch feels the moment the lid lifts. And an ESP32 reads them all, and shows the result on the screen.',
+  'On the road, the box falls. The seal notes the time, and the height. Later, somebody lifts the lid. Light comes in, the switch opens, and the alarm sounds.',
+  'Now the cryptography. Every event becomes a record. The seal signs it with a secret key, and links it to the record before. Change one number, and the signature no longer fits. Take a record out, and the chain is broken. And when the box changes hands, the seal signs with a second key that never leaves it.',
+  'The right person can still open the box. The phone and the seal work out the same six digits, without any internet. On arrival, the receiver sees the whole trip. What happened, when, and where.',
+  'For medicine makers and hospitals, that is a signed temperature record. For police and laboratories, it shows who had the box, and when. And for transport companies, it shows where things went wrong.',
+  'SealSense. A seal that keeps its own proof.',
+];
+
 export default function start(app) {
   const view = h('div.view', h('div.wait', 'Loading the box…')), list = h('ol.log', { reversed: true, 'aria-live': 'polite' }), said = h('div.stack'), hide = h('div.stack', { style: 'margin-top:18px' }), msg = h('p.say');
   let stage, twin, seen = 0, opened = false;
@@ -48,10 +59,15 @@ export default function start(app) {
     h('section.hero', wrap(
       h('div.words', h('h1', 'Open the box.', h('br'), 'Then try to hide it.'),
         h('p', 'SealSense is an electronic seal for evidence and medicine boxes. It notices when the box is opened, dropped or warmed, and signs every event. After that, nobody can quietly change the story.'),
-        acts, h('p.small', 'This seal is simulated, but it runs the same C code as the real one. ', h('button.link', { type: 'button', onclick: again }, 'Start again'))),
+        acts, h('p.small', 'This seal is simulated, but it runs the same C code as the real one. ', h('button.link', { type: 'button', onclick: again }, 'Start again')),
+        h('p.small', a('#start/film', 'Watch the film'), ', 2 minutes')),
       view)),
     part(h('div.two', h('div', h('h2', 'What the seal wrote down'), h('p.quiet.small', { style: 'margin:.5em 0 14px' }, 'Every line is signed with a key that was made inside the seal.'), list), said)),
     part(h('h2', 'Now try to hide it'), h('p', 'You are the thief, and you have the log file. Change it any way you like, and let the control room check it again.'), hide),
+    h('section#film.part', wrap(h('h2', 'The film'), h('p', 'What goes wrong on the road, what each part of the seal does, how the cryptography protects the log, and who can use it. This is a computer animation made from our 3D model. The real box is still being built.'),
+      h('video.film', { controls: true, preload: 'none', playsinline: '', poster: 'site/img/film.webp', width: 1920, height: 1080, 'aria-label': 'The SealSense film, 2 minutes, with captions' },
+        h('source', { src: 'sealsense-film-720.mp4', type: 'video/mp4', media: '(max-width: 800px)' }), h('source', { src: 'sealsense-film.mp4', type: 'video/mp4' })),
+      h('details.spoken', h('summary', 'Read the words of the film'), FILM.map((t) => h('p', t))))),
     part(h('h2', 'It happens to real boxes'), h('p', 'Often the opening is not even the main problem. It is that nobody can prove what happened.'),
       h('table.form.cards', { style: 'margin-top:20px' }, h('tbody', CASES.map(([k, v]) => h('tr', h('th', { scope: 'row' }, k), h('td', v)))))),
     part(h('h2', 'How the seal works'), h('div.steps4',

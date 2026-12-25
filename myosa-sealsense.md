@@ -214,6 +214,14 @@ For the evidence cases above, a seal of this kind could have shown the gap in cu
 
 ### Videos
 
+**The film, 2 minutes.** What goes wrong on the road, what each part of the seal does, how the cryptography protects the log, and who can use it. This is a computer animation made from our 3D model, not a recording of the prototype.
+
+<video controls width="100%" preload="none" poster="/sealsense-film-poster.jpg">
+  <source src="/sealsense-film.mp4" type="video/mp4">
+</video>
+
+**The prototype.**
+
 <video controls width="100%">
   <source src="/sealsense-demo.mp4" type="video/mp4">
 </video>

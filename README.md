@@ -4,7 +4,9 @@ An electronic seal for evidence and medicine boxes. It notices when the box is o
 
 **Try it in the browser: [praaveen007.github.io/myosa-sealsense](https://praaveen007.github.io/myosa-sealsense/)**
 
-![The box](sealsense-cover.jpg)
+[![Watch the film](sealsense-film.jpg)](https://praaveen007.github.io/myosa-sealsense/#start/film)
+
+The film is 2 minutes long. It is a computer animation made from our 3D model. The real box is still being built.
 
 Made for MYOSA 7.0 (IEEE Sensors Council, IEEE APSCON 2027) by team ByteForge: Praaveen Hari G S and Indra Priyadharshani M G, mentored by Dr. Harikumar Rajaguru, Bannari Amman Institute of Technology, Sathyamangalam.
 
@@ -13,6 +15,7 @@ Made for MYOSA 7.0 (IEEE Sensors Council, IEEE APSCON 2027) by team ByteForge: P
 | | |
 | --- | --- |
 | [Website](https://praaveen007.github.io/myosa-sealsense/) | Open the box, follow it on a map, attack it, look into the cryptography, turn the 3D model, install the firmware |
+| [Film](https://praaveen007.github.io/myosa-sealsense/#start/film) | The problem, the parts, the cryptography and who can use it, in 2 minutes |
 | [`myosa-sealsense.md`](myosa-sealsense.md) | The report for MYOSA |
 | [`docs/deployment-guide.md`](docs/deployment-guide.md) | From a bag of parts to a seal that is watching, test plan, demo |
 | [`docs/box-guide.md`](docs/box-guide.md) | Putting the box together |
@@ -24,7 +27,7 @@ Made for MYOSA 7.0 (IEEE Sensors Council, IEEE APSCON 2027) by team ByteForge: P
 | `verifier/` | Python tools for a laptop without internet |
 | `tests/` | `sh tests/run_tests.sh` |
 
-## Status, 24 December 2026
+## Status, 25 December 2026
 
 The firmware compiles and passes 50 checks in Espressif's ESP32 emulator, with sensor values typed in. The box is drawn and ready to print. A circuit board for a later version is drawn too, but not built. The real seal has not been tested yet, so sensor limits, battery life and radio range are still unmeasured.
 

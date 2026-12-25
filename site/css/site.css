@@ -135,6 +135,11 @@ table { border-collapse: collapse; width: 100%; }
 .steps4 h3 { margin: 10px 0 6px; }
 .steps4 p { font-size: 1rem; }
 
+.film { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 22px; border: 2px solid #000; background: #000; }
+.spoken { margin-top: 14px; }
+.spoken summary { color: var(--pen); text-decoration: underline; text-underline-offset: .16em; cursor: pointer; width: fit-content; }
+.spoken[open] summary { margin-bottom: 14px; }
+
 /* ---------- track */
 .track { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr); gap: var(--gap); margin-top: 22px; }
 .map { height: clamp(320px, 52vh, 520px); border: 2px solid #000; background: var(--tint); z-index: 0; }

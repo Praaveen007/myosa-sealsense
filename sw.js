@@ -1,7 +1,7 @@
 // Written by tools/make_offline.py. Don't edit.
 // New files come from the network. If there is no network, or it takes more than
 // 4 seconds, the copy from the last visit is used.
-const NAME = 'sealsense-7fa127c3afee';
+const NAME = 'sealsense-1e6d06c71f2d';
 const FILES = [
   'index.html',
   'manifest.webmanifest',
@@ -14,6 +14,7 @@ const FILES = [
   'site/data/route.json',
   'site/data/wires.json',
   'site/img/carrier.webp',
+  'site/img/film.webp',
   'site/img/icon-512.png',
   'site/img/icon.svg',
   'site/img/lid-card.webp',
@@ -62,7 +63,7 @@ self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => P
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url), home = new URL('./', self.location).href;
-  if (e.request.method !== 'GET' || !url.href.startsWith(home) || /^(firmware|cad)\//.test(url.href.slice(home.length))) return;
+  if (e.request.method !== 'GET' || !url.href.startsWith(home) || /^(firmware|cad)\/|\.mp4$/.test(url.pathname.slice(new URL(home).pathname.length))) return;
   e.respondWith(answer(e.request));
 });
 

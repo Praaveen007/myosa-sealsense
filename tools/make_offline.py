@@ -23,7 +23,7 @@ self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => P
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url), home = new URL('./', self.location).href;
-  if (e.request.method !== 'GET' || !url.href.startsWith(home) || /^(firmware|cad)\\//.test(url.href.slice(home.length))) return;
+  if (e.request.method !== 'GET' || !url.href.startsWith(home) || /^(firmware|cad)\\/|\\.mp4$/.test(url.pathname.slice(new URL(home).pathname.length))) return;
   e.respondWith(answer(e.request));
 });
 
