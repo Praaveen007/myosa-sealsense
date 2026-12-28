@@ -17,6 +17,7 @@ Made for MYOSA 7.0 (IEEE Sensors Council, IEEE APSCON 2027) by team ByteForge: P
 | [Website](https://praaveen007.github.io/myosa-sealsense/) | Open the box, follow it on a map, attack it, look into the cryptography, turn the 3D model, install the firmware |
 | [Film](https://praaveen007.github.io/myosa-sealsense/#start/film) | The problem, the parts, the cryptography and who can use it, in 2 minutes |
 | [`myosa-sealsense.md`](myosa-sealsense.md) | The report for MYOSA |
+| [`docs/wiring-guide.pdf`](docs/wiring-guide.pdf) | Every wire on the breadboard, step by step |
 | [`docs/deployment-guide.md`](docs/deployment-guide.md) | From a bag of parts to a seal that is watching, test plan, demo |
 | [`docs/box-guide.md`](docs/box-guide.md) | Putting the box together |
 | [`docs/design.md`](docs/design.md) | Formats, cryptography, limits, what was tested |

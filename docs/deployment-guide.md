@@ -6,6 +6,8 @@ Every step ends with a check. Go on only when it passes. Most steps can also be 
 
 You need the [parts](parts.md) without the battery and the box. The USB cable gives the power.
 
+**The [wiring guide](wiring-guide.pdf) shows every step on the breadboard, hole by hole.** The same pictures are on the website, under Build it.
+
 ![Circuit](../sealsense-circuit.png)
 
 | Board | to 3V3 | to GND | SDA to | SCL to | Signal |
@@ -13,14 +15,15 @@ You need the [parts](parts.md) without the battery and the box. The USB cable gi
 | MPU6050 | VCC and AD0 | GND | GPIO 21 | GPIO 22 | |
 | BMP180 | VIN | GND | GPIO 21 | GPIO 22 | |
 | APDS9960 | VCC | GND | GPIO 21 | GPIO 22 | |
-| OLED | VCC | GND | GPIO 21 | GPIO 22 | |
+| Screen with 7 pins | VCC | GND | | | D0 to GPIO 19, D1 to 18, RES to 17, DC to 16, CS to 4 |
+| or screen with 4 pins | VCC | GND | GPIO 21 | GPIO 22 | |
 | Lid switch | | COM | | | NO to GPIO 33 |
 | Buzzer | VCC | GND | | | I/O to GPIO 25 |
 | LED | | short leg | | | long leg through 220 Ω to GPIO 2 |
 
 Give the sensor boards 3.3 V, never 5 V.
 
-**Screen with 7 pins** (GND, VCC, D0, D1, RES, DC, CS)? It speaks SPI, not I²C. Since version 2.3.0 the seal uses it by itself when no 4-pin screen answers: D0 to GPIO 19, D1 to GPIO 18, RES to GPIO 17, DC to GPIO 16, CS to GPIO 4. Such a screen can't answer, so the check can't confirm it: look whether it shows text.
+The screen with 7 pins speaks SPI, not I²C. Since version 2.3.0 the seal uses it by itself when no screen with 4 pins answers. It can't answer, so the check can't confirm it: look whether it shows text.
 
 **Check:** nothing gets warm after a minute on the USB cable.
 
@@ -45,7 +48,7 @@ If "Failed to connect" appears, hold the BOOT button on the board while the uplo
 
 Type `CHECK` in the Serial Monitor, or use step 4 on the website.
 
-**Check:** `"oled":1,"imu":1,"bmp":1,"apds":1`. Type `LIVE 1` and watch the values: `lux` falls when you cover the light sensor, `lid` changes when you press the switch, `g` jumps when you knock. `LIVE 0` stops it.
+**Check:** `"oled":1,"imu":1,"bmp":1,"apds":1`. A screen with 7 pins gives `"oled":2`. Type `LIVE 1` and watch the values: `lux` falls when you cover the light sensor, `lid` changes when you press the switch, `g` jumps when you knock. `LIVE 0` stops it.
 
 If a board is missing, upload `firmware/sensor_test/sensor_test.ino`. It scans the wires and says PASS or FAIL for each part.
 

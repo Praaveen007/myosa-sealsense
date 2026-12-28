@@ -1,6 +1,6 @@
 # Carrier board
 
-A circuit board that replaces the breadboard. The ESP32 plugs into two sockets, and every sensor gets its own plug.
+A circuit board that replaces the breadboard. The ESP32 plugs into two sockets, and every sensor gets its own plug. The plug for the screen fits a screen with 4 pins only.
 
 **Nobody has built this board yet.** It has been drawn and checked by computer only: KiCad's rule check finds no errors, and the board matches the circuit diagram pin by pin. Get the seal working on the breadboard first.
 

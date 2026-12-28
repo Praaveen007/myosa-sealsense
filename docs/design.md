@@ -23,7 +23,7 @@ A seal travels inside a box and writes down what happens to it. Nobody may be ab
 
 ## 2. Hardware
 
-ESP32 board (ESP-WROOM-32, 38 pins) with four boards on one I²C bus at 400 kHz: MPU6050 (0x69), BMP180 (0x77), APDS9960 (0x39) and SSD1306 OLED (0x3C). A DS3231 clock (0x68) is possible but not needed. Lid switch on GPIO 33 with the internal pull-up, buzzer on GPIO 25, LED on GPIO 2, BOOT button on GPIO 0. The MPU6050 runs at ±8 g.
+ESP32 board (ESP-WROOM-32, 38 pins) with three sensor boards on one I²C bus at 400 kHz: MPU6050 (0x69), BMP180 (0x77) and APDS9960 (0x39). The SSD1306 screen is either on the same bus (4 pins, 0x3C) or on SPI (7 pins: D0 on GPIO 19, D1 on 18, RES on 17, DC on 16, CS on 4). At the start the firmware looks for a screen on I²C and uses SPI if none answers. A DS3231 clock (0x68) is possible but not needed. Lid switch on GPIO 33 with the internal pull-up, buzzer on GPIO 25, LED on GPIO 2, BOOT button on GPIO 0. The MPU6050 runs at ±8 g.
 
 ![Circuit](../sealsense-circuit.png)
 

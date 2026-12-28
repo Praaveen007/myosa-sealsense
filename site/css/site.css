@@ -237,6 +237,9 @@ table { border-collapse: collapse; width: 100%; }
 .carrier { display: grid; grid-template-columns: minmax(0, 8fr) minmax(280px, 4fr); gap: var(--gap); align-items: start; margin-top: 24px; }
 .board { position: sticky; top: 72px; background: #fff; }
 .board img { display: block; width: 100%; }
+.wiring .steps { flex-wrap: nowrap; max-width: 560px; margin-bottom: 14px; } .wiring .steps select { flex: 1 1 auto; min-width: 0; }
+.wiring img { display: block; width: 100%; } .wiring .pdf { margin-top: 16px; } .wiring .btn:disabled { opacity: .35; cursor: default; }
+.lead-in { display: inline-block; width: 26px; height: 7px; border-radius: 4px; margin-right: 10px; vertical-align: middle; }
 .board i { position: absolute; border: 4px solid var(--mark); border-radius: 5px; box-shadow: 0 0 0 2px #000, inset 0 0 0 2px #000; }
 .carrier .partlist { margin-top: 10px; }
 .partlist .d { display: block; font-weight: 400; font-size: .95rem; }
@@ -280,6 +283,7 @@ table { border-collapse: collapse; width: 100%; }
   .form.cards td[data-t]::before { content: attr(data-t); display: block; font-weight: 640; margin-top: 6px; }
   .guide > li { grid-template-columns: 1fr; gap: 10px; } .guide .tent.big { width: 44px; height: 52px; font-size: 1.5rem; }
   .log li { grid-template-columns: 36px 1fr; row-gap: 1px; } .scroll .wide { min-width: 610px; } .log time, .log .side { grid-column: 2; text-align: left; }
+  .wiring img { width: 760px; max-width: none; } .lead-in { width: 12px; margin-right: 6px; }
   .pick { width: 100%; } .pick button { flex: 1 1 auto; border-bottom: 1px solid #000; }
 }
 @media (prefers-reduced-motion: reduce) { .log li.new { animation: none; } }

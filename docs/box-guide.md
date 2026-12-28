@@ -30,7 +30,7 @@ Tools: multimeter, soldering iron, cross-head screwdriver, craft knife, ruler.
 
 ## Steps
 
-1. **Slide the screen into its rails.** The glass faces the window and the pins are at the top. Push it down to the stop. Check that the picture is centred, then add a drop of hot glue.
+1. **Slide the screen into its rails.** The glass faces the window and the pins are at the top. Push it down to the stop. The rails were drawn for a screen with 4 pins, so try one with 7 pins before you glue anything. Check that the picture is centred, then add a drop of hot glue.
 2. **Push the LED in from inside.** The collar stops at the wall.
 3. **Turn the breadboard in, back edge first.** Plug the ESP32 in first, with its USB socket to the left. Tilt the board and put its back edge in under the brackets. Lower the front, then push it forward under the slope. Peel off the paper before you press it down. Tape the buzzer on top.
 4. **Put the boards on the sensor bar.** Each black bed has the name of its board. The pins go down through the slots. Pull a cable tie through the two small slots and over the charger's USB socket. A little hot glue at two corners holds each of the others. Press the motion sensor down flat, because it has to move with the box.
@@ -43,7 +43,7 @@ Tools: multimeter, soldering iron, cross-head screwdriver, craft knife, ruler.
 11. **Stand the battery in its pocket.** Tape its flat side to the wall and lead the wires out through the gap. Keep screws, pins and wire ends away from it. Leave it unplugged for now.
 12. **Stick the booster beside it.** The small screw faces up, so that you can still reach it.
 13. **Wire the ESP32 to the rails.** Red is 3.3 V, black is GND, blue is SDA (GPIO 21), yellow is SCL (GPIO 22). Use the two rails at the back. The front ones are hard to reach under the slope.
-14. **Wire the screen and the sensors.** All four share the same four lines. Give them 3.3 V, never 5 V. The motion sensor's AD0 pin also goes to 3.3 V.
+14. **Wire the screen and the sensors.** The three sensors share the same four lines, and so does a screen with 4 pins. A screen with 7 pins has its own five signal wires, see the [wiring guide](wiring-guide.pdf). Give all of them 3.3 V, never 5 V. The motion sensor's AD0 pin also goes to 3.3 V.
 15. **Wire the buzzer and the LED.** Buzzer signal to GPIO 25. LED long leg through the 220 ohm resistor to GPIO 2, short leg to GND.
 16. **Check the supply, then plug in the battery.** Do this with the lab, and with the power switch off. Measure the battery's plug: plus has to meet the wire that goes to B+. Some shops wire it the other way round. Plug it in, pull the red wire off the ESP32's 5V and switch on. Turn the booster's screw until it gives 5.0 V. Switch off, then put the red wire back.
 17. **Lay the bar in, back edge first.** The back edge goes under the three hooks. Then lower the front.

@@ -8,12 +8,12 @@ Everything is a common module that shops in India sell. Buy the exact type where
 | MPU6050 (GY-521) | Motion: knocks, falls, tilt | |
 | BMP180 (GY-68) | Temperature, air pressure | A BMP280 is not the same and will not answer |
 | APDS9960 | Light inside the box | The 3.3 V version |
-| OLED 0.96 inch, SSD1306, I²C, 4 pins | State and 6-digit check code | 27 to 28 mm wide, or it will not fit the box |
+| OLED 0.96 inch, SSD1306, with 7 pins (SPI) or 4 pins (I²C) | State and 6-digit check code | 27 to 28 mm wide, or it will not fit the box. The program finds out by itself which one is connected |
 | Micro switch with lever, KW10 or KW12 | Second, independent sensor for the lid | Pins COM, NO, NC |
 | Active buzzer module, 3 pins | Sound at an event | "Active", not "passive" |
 | Red LED 5 mm and a 220 Ω resistor | Blinks at an alert | |
 | Breadboard with 830 holes | Holds and connects everything | 165 x 55 mm |
-| Jumper wires | 22 male to female, 4 male to male | |
+| Jumper wires | 25 male to female, 6 male to male | |
 | USB cable for data | Program, enrolment, power on the table | Some cables only charge |
 | 3.7 V Li-Po battery, 1000 mAh, with protection board | Power on the road | At most 50 x 34 x 10 mm. Shops don't agree on the polarity of the plug: measure it |
 | TP4056 charger with protection, USB-C | Charges the battery | Six solder pads: B+, B−, OUT+, OUT− and the input. Swap R3 for 2.4 kΩ |

@@ -1,7 +1,7 @@
 // Written by tools/make_offline.py. Don't edit.
 // New files come from the network. If there is no network, or it takes more than
 // 4 seconds, the copy from the last visit is used.
-const NAME = 'sealsense-0d9ecc44d22f';
+const NAME = 'sealsense-ca4f1867a6dc';
 const FILES = [
   'index.html',
   'manifest.webmanifest',
@@ -13,11 +13,23 @@ const FILES = [
   'site/data/emulator_device.json',
   'site/data/route.json',
   'site/data/wires.json',
+  'site/data/wiring.json',
   'site/img/carrier.webp',
   'site/img/film.webp',
   'site/img/icon-512.png',
   'site/img/icon.svg',
   'site/img/lid-card.webp',
+  'site/img/wiring/all.webp',
+  'site/img/wiring/ap.webp',
+  'site/img/wiring/b2.webp',
+  'site/img/wiring/base.webp',
+  'site/img/wiring/bm.webp',
+  'site/img/wiring/bz.webp',
+  'site/img/wiring/led.webp',
+  'site/img/wiring/mp.webp',
+  'site/img/wiring/o4.webp',
+  'site/img/wiring/o7.webp',
+  'site/img/wiring/sw.webp',
   'site/js/app.js',
   'site/js/core/attacks.js',
   'site/js/core/bytes.js',
@@ -48,6 +60,7 @@ const FILES = [
   'site/js/ui/oled.js',
   'site/js/ui/qr.js',
   'site/js/ui/stage.js',
+  'site/js/ui/wiring.js',
   'site/vendor/fonts/archivo.woff2',
   'site/vendor/fonts/atkinson-mono.woff2',
   'site/vendor/leaflet/leaflet.css',

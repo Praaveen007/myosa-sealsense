@@ -19,7 +19,7 @@ export const PARTS = {
   motion: { name: 'Motion sensor MPU6050', role: 'Finds knocks above 3 g, falls and their height, and leaning beyond 45°.', link: 'I²C address 0x69, because AD0 goes to 3.3 V' },
   heat: { name: 'Temperature sensor BMP180', role: 'Reports when the box is outside 2 to 8 °C for more than a minute.', link: 'I²C address 0x77' },
   light: { name: 'Light sensor APDS9960', role: 'A closed box is dark. More than 5 lux inside means that somebody opened it.', link: 'I²C address 0x39' },
-  oled: { name: 'Screen', role: 'Shows INTACT, ALERT or TAMPERED and the 6-digit code through the window in the front.', link: 'SSD1306, I²C address 0x3C' },
+  oled: { name: 'Screen', role: 'Shows INTACT, ALERT or TAMPERED and the 6-digit code through the window in the front.', link: 'SSD1306. With 4 pins: I²C address 0x3C. With 7 pins: SPI' },
   lid_switch: { name: 'Lid switch', role: 'A screw in the lid holds its lever down. The moment the lid lifts, it opens. It works in the dark too.', link: 'GPIO 33 and GND' },
   buzzer: { name: 'Buzzer', role: 'One beep for rough handling, three for an opening.', link: 'GPIO 25' },
   led: { name: 'LED', role: 'Steady while the seal is watching, blinking after an alarm.', link: 'GPIO 2 through 220 Ω' },

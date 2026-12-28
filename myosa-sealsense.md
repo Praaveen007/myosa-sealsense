@@ -172,7 +172,7 @@ For the evidence cases above, a seal of this kind could have shown the gap in cu
 
 <p align="center">
   <img src="/assets/images/myosa-sealsense/sealsense-circuit.png" width="800"><br/>
-  <i>Circuit: ESP32 board, I²C sensor modules, lid switch, buzzer, LED and battery supply</i>
+  <i>Circuit: ESP32 board, I²C sensor modules, SPI screen, lid switch, buzzer, LED and battery supply</i>
 </p>
 
 <p align="center">
@@ -232,7 +232,7 @@ For the evidence cases above, a seal of this kind could have shown the gap in cu
 
 ### **1. Tamper sensing**
 
-All sensor modules connect to the ESP32 board over I²C (SDA GPIO 21, SCL GPIO 22). The firmware samples them and raises an event when a threshold is crossed (all values are set in `config.h`):
+All sensor modules connect to the ESP32 board over I²C (SDA GPIO 21, SCL GPIO 22), and the OLED over SPI. The firmware samples them and raises an event when a threshold is crossed (all values are set in `config.h`):
 
 | Module | What it detects | Default threshold |
 | --- | --- | --- |
@@ -419,7 +419,7 @@ for r in records:
 
 * **Hardware:** ESP32 WROOM-32 development board with the same sensors as the MYOSA Mini IoT kit (MPU6050, BMP180, APDS9960, SSD1306 OLED); buzzer, LED, lid microswitch; 3.7 V Li-Po with fuse, power switch, TP4056 charger and MT3608 boost converter; 3D-printed box
 * **Firmware:** Arduino IDE, ESP32 Arduino core 3.3 or 4.0, MYOSA Arduino libraries, our own portable C code for SHA-256, HMAC, records, detection, opening codes and random-number tests, PSA Crypto (ECDSA P-256), LittleFS, Preferences (NVS), FreeRTOS
-* **Communication:** I²C, Wi-Fi with MQTT (PubSubClient), Bluetooth Low Energy
+* **Communication:** I²C, SPI, Wi-Fi with MQTT (PubSubClient), Bluetooth Low Energy
 * **Website:** plain JavaScript without a framework, WebAssembly (the seal's own C code), Web Crypto, Web Serial, Web Bluetooth, three.js, Leaflet with OpenStreetMap, GitHub Pages
 * **Tools for a laptop:** Python 3, Flask dashboard, paho-mqtt, pyserial, cryptography, bleak
 * **Standards:** SHA-256 (FIPS 180-4), HMAC (RFC 2104, test vectors RFC 4231), HOTP and TOTP (RFC 4226, RFC 6238), ECDSA P-256 (FIPS 186-5), AES-GCM

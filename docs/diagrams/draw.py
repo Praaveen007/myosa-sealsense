@@ -216,9 +216,9 @@ def circuit():
         dot(x, y, c)
         p.text(x + (18 if anchor == "start" else -18), y + 7, name, 21, 650, anchor=anchor)
     bus = {"3V3": (905, RED), "GND": (955, K), "SDA": (1005, BLUE), "SCL": (1055, "#e0a800")}
-    mods = [("Screen", "OLED SSD1306", "0x3C", ["VCC", "GND", "SDA", "SCL"], None), ("Motion", "MPU6050 (GY-521)", "0x69", ["VCC", "GND", "SDA", "SCL", "AD0"], None),
+    mods = [("Motion", "MPU6050 (GY-521)", "0x69", ["VCC", "GND", "SDA", "SCL", "AD0"], None),
             ("Temperature", "BMP180 (GY-68)", "0x77", ["VIN", "GND", "SDA", "SCL"], None), ("Light", "APDS9960", "0x39", ["VCC", "GND", "SDA", "SCL"], None),
-            ("Clock, not needed", "DS3231", "0x68", ["VCC", "GND", "SDA", "SCL"], True)]
+            ("Or: screen, 4 pins", "OLED SSD1306", "0x3C", ["VCC", "GND", "SDA", "SCL"], True), ("Clock, not needed", "DS3231", "0x68", ["VCC", "GND", "SDA", "SCL"], True)]
     y, ends = 40, {}
     p.o.append("<g id='bus'></g>")
     boxes = []
@@ -231,7 +231,7 @@ def circuit():
             wire([(bus[net][0], yy), (1140, yy)], bus[net][1], dash)
             ends[net] = max(ends.get(net, 0), yy if not dash else 0)
         y += h + 20
-    at = {"3V3": 104, "GND": 168, "SDA": 232, "SCL": 296}
+    at = {"3V3": 93, "GND": 131, "SDA": 207, "SCL": 270}
     for n, (x, c) in bus.items():
         first = 40 + 34 + 38 * ["3V3", "GND", "SDA", "SCL"].index(n)
         wire([(x, min(first, at[n])), (x, ends[n])], c)
@@ -250,7 +250,7 @@ def circuit():
             if not dash:
                 dot(bus[net][0], yy, bus[net][1])
             pin(1140, yy, q, "start", bus[net][1])
-    p.o.append('<rect x="560" y="40" width="280" height="700" fill="#000"/>')
+    p.o.append('<rect x="560" y="40" width="280" height="972" fill="#000"/>')
     p.text(700, 466, "ESP32", 44, 850, "#fff", "middle")
     p.text(700, 502, "38 pins, ESP-WROOM-32", 21, 450, "#fff", "middle")
     p.text(700, 690, "BOOT button: seal it", 21, 450, "#fff", "middle")
@@ -281,8 +281,14 @@ def circuit():
     p.text(148, 596, "LED", 22, 700, anchor="middle"); wire([(196, 588), (250, 588)], ORANGE)
     wire([(100, 588), (62, 588), (62, 616)], K); ground(62, 616)
     p.text(196, 546, "long leg", 19, 450, anchor="middle"); p.text(100, 646, "short leg", 19)
-    for i, l in enumerate(["All sensor boards get 3.3 V, never 5 V.", "AD0 to 3.3 V moves the MPU6050 to 0x69."]):
-        p.text(40, 800 + 32 * i, l, 22, 600)
+    part(700, 296, "Screen, 7 pins", ["OLED SSD1306", "SPI"])
+    pin(370, 734, "VCC", "end", RED); wire([(370, 734), (430, 734)], RED); p.text(440, 741, "3V3", 21, 650, RED)
+    for i, (q, g, c) in enumerate([("D0", 19, "#0f8f9c"), ("D1", 18, "#d6408f"), ("RES", 17, "#8a5a2b"), ("DC", 16, "#74818f"), ("CS", 4, "#6aa51e")]):
+        yy = 772 + 38 * i
+        pin(370, yy, q, "end", c); sig(yy, f"GPIO {g}", c); dot(370, yy, c)
+    pin(370, 962, "GND", "end", K); wire([(370, 962), (430, 962)], K); ground(430, 962)
+    p.text(40, 1062, "All boards get 3.3 V, never 5 V. AD0 to 3.3 V moves the MPU6050 to 0x69.", 22, 600)
+    p.text(40, 1094, "Use one screen: with 7 pins (left) or with 4 pins (right).", 22, 600)
 
     top = 1160
     p.o.append(f'<path d="M40 {top}H1560" stroke="#000" stroke-width="3"/>')
