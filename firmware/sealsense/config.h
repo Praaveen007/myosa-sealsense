@@ -4,7 +4,7 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-#define FW_VERSION        "2.2.1"
+#define FW_VERSION        "2.3.0"
 
 /* ---------- features ---------- */
 #ifdef SEAL_EMULATOR             /* tests/emulator: no radio, typed-in sensors */
@@ -43,6 +43,14 @@
 #define PIN_LED           2     /* on-board LED                                */
 #define PIN_BUZZER        25    /* on the MYOSA motherboard: 12                */
 #define PIN_LID_SWITCH    33    /* microswitch to GND, closed lid = LOW        */
+
+/* Screen with 7 pins (GND VCC D0 D1 RES DC CS, SPI). Used by itself when no
+ * I2C screen answers at 0x3C. With the usual 4-pin screen these stay free. */
+#define PIN_OLED_D0       19    /* clock                                       */
+#define PIN_OLED_D1       18    /* data                                        */
+#define PIN_OLED_RES      17
+#define PIN_OLED_DC       16
+#define PIN_OLED_CS       4
 
 /* ---------- MPU6050: shock, drop, tilt ---------- */
 #define SHOCK_G           3.0f    /* |a| above this = shock event             */

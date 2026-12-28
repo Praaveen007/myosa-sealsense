@@ -20,6 +20,8 @@ You need the [parts](parts.md) without the battery and the box. The USB cable gi
 
 Give the sensor boards 3.3 V, never 5 V.
 
+**Screen with 7 pins** (GND, VCC, D0, D1, RES, DC, CS)? It speaks SPI, not I²C. Since version 2.3.0 the seal uses it by itself when no 4-pin screen answers: D0 to GPIO 19, D1 to GPIO 18, RES to GPIO 17, DC to GPIO 16, CS to GPIO 4. Such a screen can't answer, so the check can't confirm it: look whether it shows text.
+
 **Check:** nothing gets warm after a minute on the USB cable.
 
 ## 2. Put the program on the chip
@@ -37,7 +39,7 @@ Give the sensor boards 3.3 V, never 5 V.
 
 If "Failed to connect" appears, hold the BOOT button on the board while the upload starts.
 
-**Check:** the Serial Monitor (115200 baud) shows `SealSense 2.2.1 starts`, then `first boot: generating keys`, `random numbers tested`, and `ready, device` with the number of your seal.
+**Check:** the Serial Monitor (115200 baud) shows `SealSense 2.3.0 starts`, then `first boot: generating keys`, `random numbers tested`, and `ready, device` with the number of your seal.
 
 ## 3. Check every sensor
 

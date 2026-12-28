@@ -46,12 +46,12 @@ export default function build(app) {
 
   async function check() {
     const l = await usb(), c = await l.check(), line = (ok, t) => h('div', h('span', { class: ok ? 'y' : 'n' }), h('span', t));
-    const draw = (v) => fill(checks, line(c.oled, c.oled ? 'Screen' : 'Screen not found. Check VCC, GND, SDA and SCL.'), line(c.imu, c.imu ? `Motion sensor: ${v?.g?.toFixed(2) ?? '…'} g, leaning ${v ? Math.round(v.tilt) : '…'}°` : 'Motion sensor not found. AD0 must go to 3.3 V.'), line(c.bmp, c.bmp ? `Temperature sensor: ${v?.t != null ? v.t.toFixed(1) + ' °C' : '…'}` : 'Temperature sensor not found. Is it really a BMP180?'), line(c.apds, c.apds ? `Light sensor: ${v ? Math.round(v.lux) : '…'} lux` : 'Light sensor not found.'),
+    const draw = (v) => fill(checks, line(c.oled, c.oled === 2 ? 'Screen: none with 4 pins answered. One with 7 pins can’t answer, so look at it: does it show text?' : c.oled ? 'Screen' : 'Screen not found. Check VCC, GND, SDA and SCL.'), line(c.imu, c.imu ? `Motion sensor: ${v?.g?.toFixed(2) ?? '…'} g, leaning ${v ? Math.round(v.tilt) : '…'}°` : 'Motion sensor not found. AD0 must go to 3.3 V.'), line(c.bmp, c.bmp ? `Temperature sensor: ${v?.t != null ? v.t.toFixed(1) + ' °C' : '…'}` : 'Temperature sensor not found. Is it really a BMP180?'), line(c.apds, c.apds ? `Light sensor: ${v ? Math.round(v.lux) : '…'} lux` : 'Light sensor not found.'),
       line(true, `Lid switch: ${v ? (v.lid ? 'open' : 'pressed') : c.lid ? 'open' : 'pressed'}. Press its lever and look here.`), c.rtc ? line(true, 'Clock module') : null, line(true, `Firmware ${c.fw}, temperature limits ${c.band[0]} to ${c.band[1]} °C`));
     draw(l.state); await l.setTime().catch(() => {}); await l.follow();
     l.addEventListener('live', (e) => { if (el.isConnected) draw(e.detail); });
     const missing = [c.oled, c.imu, c.bmp, c.apds].filter((x) => !x).length;
-    return missing ? `${missing} of 4 boards did not answer. Fix the wires, then check again.` : 'All four boards answer.';
+    return missing ? `${missing} of 4 boards did not answer. Fix the wires, then check again.` : c.oled === 2 ? 'All three sensors answer. Look at the screen yourself.' : 'All four boards answer.';
   }
 
   async function enrol() {

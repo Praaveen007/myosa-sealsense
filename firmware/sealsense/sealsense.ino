@@ -73,10 +73,13 @@
 AccelAndGyro Ag;                       /* MPU6050 at 0x69 (AD0 to 3V3)       */
 BarometricPressure Bp;
 LightProximityAndGesture Lpg;
-oLed display(SCREEN_WIDTH, SCREEN_HEIGHT);
+oLed screenI2c(SCREEN_WIDTH, SCREEN_HEIGHT);          /* 4 pins, 0x3C, as in the kit */
+oLed screenSpi(SCREEN_WIDTH, SCREEN_HEIGHT, PIN_OLED_D1, PIN_OLED_D0, PIN_OLED_DC, PIN_OLED_RES, PIN_OLED_CS);  /* 7 pins */
+static oLed *screen = &screenI2c;
 Preferences nvs;                       /* keys and chain head                */
 
-static bool haveImu, haveBmp, haveApds, haveOled;
+static bool haveImu, haveBmp, haveApds;
+static uint8_t haveOled;               /* 1: I2C screen answered. 2: 7-pin SPI screen assumed, it can't answer */
 
 static ss_hmac_key hkey;               /* HMAC midstates (raw key not kept)  */
 static psa_key_id_t ecKey = 0;         /* ECDSA P-256 private key handle     */
@@ -195,8 +198,8 @@ static void stopHere(const char *why)               /* never run with a weak key
 {
     Serial.println(why);
     if (haveOled) {
-        display.clearDisplay(); display.setTextColor(SSD1306_WHITE); display.setTextSize(1);
-        display.setCursor(0, 0); display.print("STOPPED\n\n"); display.print(why); display.display();
+        screen->clearDisplay(); screen->setTextColor(SSD1306_WHITE); screen->setTextSize(1);
+        screen->setCursor(0, 0); screen->print("STOPPED\n\n"); screen->print(why); screen->display();
     }
     while (true) delay(1000);
 }
@@ -383,7 +386,11 @@ static void beginBoards()
 #if USE_TEST_INPUT
     haveImu = haveBmp = haveApds = true;
 #else
-    if (!haveOled) haveOled = display.begin();
+    if (haveOled != 1) {                           /* an I2C screen answers, so look for it first */
+        Wire.beginTransmission(OLED_I2C_ADDRESS);
+        if (Wire.endTransmission() == 0) { screen = &screenI2c; haveOled = screen->begin() ? 1 : 0; }
+        else if (!haveOled) { screen = &screenSpi; haveOled = screen->begin() ? 2 : 0; }
+    }
     if (!haveImu && (haveImu = Ag.begin())) Ag.setFullScaleAccelRange(2);     /* +-8 g for shocks */
     if (!haveBmp) haveBmp = Bp.begin();
     if (!haveApds && (haveApds = Lpg.begin())) {
@@ -1277,54 +1284,54 @@ static void drawNoise()
     uint8_t b[16];
     for (int y = 0; y < 50; y++) {
         randomBytes(b, sizeof b);
-        for (int x = 0; x < 128; x++) if (b[x >> 3] & (1 << (x & 7))) display.drawPixel(x, y, SSD1306_WHITE);
+        for (int x = 0; x < 128; x++) if (b[x >> 3] & (1 << (x & 7))) screen->drawPixel(x, y, SSD1306_WHITE);
     }
-    display.setTextSize(1);
-    display.setCursor(0, 55);
-    if (rng.failed) display.print("NOISE FAILED");
-    else display.printf("Noise ok, %.2f%% ones", rng.ones * 12.5 / rng.total);
+    screen->setTextSize(1);
+    screen->setCursor(0, 55);
+    if (rng.failed) screen->print("NOISE FAILED");
+    else screen->printf("Noise ok, %.2f%% ones", rng.ones * 12.5 / rng.total);
 }
 
 /* Demo screen 2: the same 6 digits as Google Authenticator on the phone. */
 static void drawOpeningCode()
 {
-    display.setTextSize(1);
-    display.setCursor(0, 0);
-    if (!timeSynced()) { display.print("Opening code\n\nSet the clock first:\nUSB, Bluetooth or\nWi-Fi"); return; }
+    screen->setTextSize(1);
+    screen->setCursor(0, 0);
+    if (!timeSynced()) { screen->print("Opening code\n\nSet the clock first:\nUSB, Bluetooth or\nWi-Fi"); return; }
     uint8_t s[OTP_SECRET_LEN];
     uint32_t now = (uint32_t)time(nullptr), left = OTP_STEP_S - now % OTP_STEP_S;
     otp_secret(&hkey, chain.dev_id, s);
     uint32_t c = otp_code(s, now / OTP_STEP_S);
     secure_zero(s, sizeof s);
-    display.printf("Opening code   %2lu s", (unsigned long)left);
-    display.setTextSize(3);
-    display.setCursor(1, 17);
-    display.printf("%03lu %03lu", (unsigned long)(c / 1000), (unsigned long)(c % 1000));
-    display.fillRect(0, 46, 128 * left / OTP_STEP_S, 3, SSD1306_WHITE);
-    display.setTextSize(1);
-    display.setCursor(0, 55);
-    display.print("Same as on the phone?");
+    screen->printf("Opening code   %2lu s", (unsigned long)left);
+    screen->setTextSize(3);
+    screen->setCursor(1, 17);
+    screen->printf("%03lu %03lu", (unsigned long)(c / 1000), (unsigned long)(c % 1000));
+    screen->fillRect(0, 46, 128 * left / OTP_STEP_S, 3, SSD1306_WHITE);
+    screen->setTextSize(1);
+    screen->setCursor(0, 55);
+    screen->print("Same as on the phone?");
 }
 
 static void drawStatus()
 {
-    display.setTextSize(1);
-    display.setCursor(0, 0);
-    display.printf("SealSense  #%lu", (unsigned long)headCounter());
-    display.setTextSize(2);
-    display.setCursor(0, 12);
-    display.print(mode == ARMING ? "CLOSE LID" : stateName());
-    display.setTextSize(1);
-    display.setCursor(0, 32);
+    screen->setTextSize(1);
+    screen->setCursor(0, 0);
+    screen->printf("SealSense  #%lu", (unsigned long)headCounter());
+    screen->setTextSize(2);
+    screen->setCursor(0, 12);
+    screen->print(mode == ARMING ? "CLOSE LID" : stateName());
+    screen->setTextSize(1);
+    screen->setCursor(0, 32);
     uint32_t code = seal_check_code(&hkey, &chain);
-    display.printf("Code %03lu %03lu", (unsigned long)(code / 1000), (unsigned long)(code % 1000));
-    display.setCursor(0, 42);
-    if (authorised()) display.print("Opening approved");
-    else if (chain.next_counter >= logMax) display.print("LOG FULL");
-    else display.printf("Last: %s", eventName(lastEvent));
-    display.setCursor(0, 54);
-    if (isnan(det.temp_c)) display.printf("--.-C %4.0flx %3.0fdeg", det.lux, det.tilt_deg);
-    else display.printf("%4.1fC %4.0flx %3.0fdeg", det.temp_c, det.lux, det.tilt_deg);
+    screen->printf("Code %03lu %03lu", (unsigned long)(code / 1000), (unsigned long)(code % 1000));
+    screen->setCursor(0, 42);
+    if (authorised()) screen->print("Opening approved");
+    else if (chain.next_counter >= logMax) screen->print("LOG FULL");
+    else screen->printf("Last: %s", eventName(lastEvent));
+    screen->setCursor(0, 54);
+    if (isnan(det.temp_c)) screen->printf("--.-C %4.0flx %3.0fdeg", det.lux, det.tilt_deg);
+    else screen->printf("%4.1fC %4.0flx %3.0fdeg", det.temp_c, det.lux, det.tilt_deg);
 }
 
 static void serviceDisplay()
@@ -1334,12 +1341,12 @@ static void serviceDisplay()
     last = millis();
     digitalWrite(PIN_LED, mode == ARMED && (tampered || alert) ? ((last / 1000) & 1) : mode == ARMED);
     if (!haveOled) return;
-    display.clearDisplay();
-    display.setTextColor(SSD1306_WHITE);
+    screen->clearDisplay();
+    screen->setTextColor(SSD1306_WHITE);
     if (page == PAGE_NOISE) drawNoise();
     else if (page == PAGE_CODE) drawOpeningCode();
     else drawStatus();
-    display.display();
+    screen->display();
     Wire.setClock(400000);                          /* display() drops it to 100 kHz */
 }
 
