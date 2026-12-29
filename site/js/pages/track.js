@@ -111,7 +111,8 @@ export default function track(app) {
     return h('div.stack', h('label.field', 'Hand the box over', h('div.row', { style: 'flex-wrap:nowrap' }, name, btn('Sign', tell(msg, async () => { if (!name.value.trim()) return 'Type who takes the box.'; await act.handover(name.value.trim()); name.value = ''; return 'Hand-over signed.'; })))),
       act.locate && h('div', btn('Sign the place', tell(msg, async () => { const p = await here(); await act.locate(p.latitude, p.longitude); return `Place signed. This device knows it to about ${Math.round(p.accuracy)} m.`; }), '.light')),
       act.openWith && h('label.field', 'Open with the code from Google Authenticator', h('div.row', { style: 'flex-wrap:nowrap' }, code, btn('Allow', tell(msg, async () => { const r = await act.openWith(code.value.replace(/\D/g, '')); code.value = ''; return answer[r] ?? r; }), '.light'))),
-      h('p.small', a('#crypto/opening', 'Get the code onto your phone')));
+      h('p.small', a('#crypto/opening', 'Get the code onto your phone')),
+      act.disarm && h('div', btn('Switch the seal off', tell(msg, async () => { await act.disarm(); return 'The seal is off. The switching off is in its log too.'; }), '.light')));
   }
 
   // ---------------------------------------------------------------- drawing

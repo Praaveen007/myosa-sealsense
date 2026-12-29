@@ -94,7 +94,7 @@ Press BOOT for a moment, close the lid (or cover the light sensor and hold the s
 
 > **While the seal is watching, don't plug in the USB cable.** Opening the port can restart the board, and the seal signs that as a power loss. Use Bluetooth or Wi-Fi.
 
-To switch it off, use the website or type the line `DISARM <token>` from the dashboard. A token works only once.
+To switch it off, press "Switch the seal off" on the website under Track (with the cable or Bluetooth, in the browser that has the key), or type the line `DISARM <token>` from the dashboard. A token works only once.
 
 ## 9. Put it into the box
 
