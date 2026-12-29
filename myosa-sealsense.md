@@ -120,7 +120,7 @@ For the evidence cases above, a seal of this kind could have shown the gap in cu
 | **Cryptography** | Checked against the examples of FIPS 180-4, RFC 4231 and RFC 6238 |
 | **Firmware** | Compiled for the ESP32 and run in Espressif's ESP32 emulator with sensor values typed in: 50 checks pass, from the first start to a power cut |
 | **Box** | Designed for 3D printing: 7 files, about 300 g of filament, no supports |
-| **Circuit board** | A carrier board that replaces the breadboard is drawn (99 x 54 mm, two layers) and passes KiCad's rule check. Not built yet |
+| **Circuit board** | A carrier board that replaces the breadboard is drawn (99 x 54 mm, one copper layer) and passes KiCad's rule check. Not built yet |
 | **Hardware tests** | <!-- TODO before submission: replace with measured values --> Detection rate, signing time, battery life and radio range: to be measured on the prototype |
 | **Path to a product** | Secure key chip, secure boot and flash encryption; then all parts on one board, a calibrated sensor and GSM/GPS |
 

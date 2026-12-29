@@ -10,6 +10,3 @@
 2,"JST-XH socket, 2 pins, straight (B2B-XH-A), with a matching cable","J6, J9","Lid switch, 5 V from the booster",yes
 2,"Female header, 2.54 mm, 19 holes (cut from 20)",U1,The ESP32 plugs in here,yes
 4,Plastic spacer M3 x 5 mm with screws,H1 to H4,Keep the pins off the floor of the box,yes
-2,Resistor 4.7 kΩ,"R4, R5",I2C pull-ups. The sensor boards bring their own,no
-1,ATECC608B-SSHDA,U2,Secure key chip for a later version. The firmware does not use it yet,no
-1,Ceramic capacitor 100 nF,C5,For U2,no
