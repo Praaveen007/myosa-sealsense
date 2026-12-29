@@ -1,6 +1,6 @@
 # Carrier board
 
-A circuit board that replaces the breadboard. The ESP32 plugs into two sockets, and every sensor gets its own plug. The plug for the screen fits a screen with 4 pins only.
+A circuit board that replaces the breadboard. The ESP32 plugs into two sockets, and every sensor gets its own plug. There are two plugs for the screen: J10 for a screen with 7 pins, J1 for one with 4 pins. Use only one of them.
 
 **Nobody has built this board yet.** It has been drawn and checked by computer only: KiCad's rule check finds no errors, and the board matches the circuit diagram pin by pin. Get the seal working on the breadboard first.
 
@@ -30,7 +30,7 @@ Two layers, 99 x 54 mm, 1.6 mm thick, any colour. The thinnest track is 0.4 mm a
 1. Leave the ESP32 out. Set a multimeter to beep and touch GND and 3V3, then GND and 5V. Neither may keep beeping.
 2. Set the booster to 5.0 V, check + and - on its cable, and plug it in. Between 5V and GND there must be 4.6 to 4.9 V, because the diode takes a little.
 3. Unplug the booster. Put the ESP32 in with its USB socket to the left and connect the USB cable.
-4. Connect the sensors one at a time. **Go by the names, not by the order of the pins:** sensor boards don't agree on the order. Type `CHECK` after each one.
+4. Connect the sensors one at a time. **Go by the names, not by the order of the pins:** sensor boards don't agree on the order. Type `CHECK` after each one. On the 7-pin plug the names from left to right are CS, DC, RES, D1, D0, 3V3, GND. Your screen may have them the other way round, so follow each wire from name to name.
 
 The battery with its fuse, charger, power switch and booster is not on this board.
 
