@@ -1,7 +1,7 @@
 // Track: follow one box, live. The same page serves the simulated trip, a phone,
 // the real board on a cable, over Bluetooth or Wi-Fi, and a saved log file.
 import { a, btn, code3, fill, h, logLine, part, pick, plural, save, stamp, stampClass, tell, toast, wrap } from '../ui/dom.js';
-import { headline, EV, location as placeOf, timeText, TITLES, describe, personOf } from '../core/seal.js';
+import { earlierTrips, headline, EV, location as placeOf, timeText, TITLES, describe, personOf } from '../core/seal.js';
 import { hex, utf8 } from '../core/bytes.js';
 import { sha256 } from '../core/sha256.js';
 import { BoardSource, FileSource, PhoneSource, WifiSource, readKeyFile } from '../source.js';
@@ -126,7 +126,7 @@ export default function track(app) {
     const v = (k, x) => h('div', h('span', k), h('b', x));
     fill(values, v('Temperature', l.t == null ? 'none' : l.t.toFixed(1) + ' °C'), v('Light inside', Math.round(l.lux) + ' lux'), v('Lid', l.lid === 1 ? 'open' : l.lid === 0 ? 'closed' : 'unknown'), v('Leaning', Math.round(l.tilt) + '°'), v('Force', l.g.toFixed(2) + ' g'), v('Last contact', l.gone ? 'lost' : 'now'));
     const key = [app.source?.kind, l.st === 'DISARMED', l.st === 'ARMING', !!app.source?.actions?.arm].join();
-    if (key !== commandsFor) { commandsFor = key; fill(cmdBox, commands()); }
+    if (key !== commandsFor) { commandsFor = key; fill(cmdBox, commands()); redraw(); }
     if (app.source?.trip && map) map.show(places(), { lat: app.source.trip.place()[0], lon: app.source.trip.place()[1] }, app.state);
   }
   const places = () => s.recs.filter((r) => r.code === EV.LOCATION).map(placeOf);
@@ -134,6 +134,8 @@ export default function track(app) {
   function redraw() {
     const rep = s.report, rows = rep?.rows ?? [];
     fill(verdict, h('p', stamp(rep ? rep.verdict : s.recs.length ? 'KEY MISSING' : 'NO RECORDS')), h('p', rep ? headline(rep) : s.recs.length ? 'The records arrive, but without the seal\'s key they can\'t be checked.' : 'Nothing has arrived yet.'),
+      rep && s.live?.st === 'DISARMED' && h('p.note', 'The seal is switched off now. This is the result of its last trip.'),
+      rep?.earlier.length ? h('p.small', earlierTrips(rep).join('. ') + '.') : null,
       rep && h('p', 'The screen must show ', h('b.digits', { style: 'font-size:1.45rem' }, code3(rep.code))), s.rejected ? h('p.note.bad', `${plural(s.rejected, 'record')} with a wrong signature turned away.`) : null);
     const shown = all ? rows : rows.filter((x) => x.r.code !== EV.LOCATION && x.r.code !== EV.HEARTBEAT);
     fill(list, shown.slice(-(all ? 400 : 14)).reverse().map(({ r, state }) => logLine(r, { people: s.people, state })), !rows.length && s.recs.length ? s.recs.slice(-14).reverse().map((r) => logLine(r)) : null,
@@ -153,9 +155,9 @@ export default function track(app) {
     const rep = s.report; if (!rep) { toast('There is nothing to print yet.'); return; }
     const text = s.logText, sum = hex(sha256(utf8(text)));
     const sheet = h('div.paperwork', h('h1', 'Custody report'), app.source.kind === 'demo' || s.device.device === '5ea15e05' ? h('p', { style: 'margin-bottom:4mm' }, h('b', 'Example from the simulator. Not a real case.')) : null,
-      h('dl.sheet', [['Seal', s.device.device], ['Source', app.source.label + (app.source.kind === 'demo' ? ' (simulated, not a real case)' : '')], ['Period', `${timeText(rep.rows[0].r.time)} to ${timeText(rep.rows.at(-1).r.time)}`], ['Result', rep.verdict], ['Reason', headline(rep)], ['Records', `${rep.rows.length}, of which ${rep.rows.filter((x) => x.ok.tag && x.ok.link && x.ok.order).length} have a correct signature and place in the chain`], ['Code on the seal', code3(rep.code)], ['Printed', new Date().toLocaleString('en-IN')], ['SHA-256 of the log file', h('span.mono', { style: 'word-break:break-all' }, sum)]].map(([k, v]) => h('div', h('dt', k), h('dd', { style: 'margin:0' }, v)))),
+      h('dl.sheet', [['Seal', s.device.device], ['Source', app.source.label + (app.source.kind === 'demo' ? ' (simulated, not a real case)' : '')], ['Period', `${timeText(rep.rows[0].r.time)} to ${timeText(rep.rows.at(-1).r.time)}`], ['Result', rep.verdict], ['Reason', headline(rep)], ...(rep.earlier.length ? [['Earlier trips in this log', earlierTrips(rep).join('. ')]] : []), ['Records', `${rep.rows.length}, of which ${rep.rows.filter((x) => x.ok.tag && x.ok.link && x.ok.order).length} have a correct signature and place in the chain`], ['Code on the seal', code3(rep.code)], ['Printed', new Date().toLocaleString('en-IN')], ['SHA-256 of the log file', h('span.mono', { style: 'word-break:break-all' }, sum)]].map(([k, v]) => h('div', h('dt', k), h('dd', { style: 'margin:0' }, v)))),
       h('h2', 'Hand-overs'), rep.checkpoints.length ? h('table.form', h('thead', h('tr', ['Record', 'Time', 'Person', 'ECDSA signature'].map((x) => h('th', x)))), h('tbody', rep.checkpoints.map((c) => h('tr', h('td', '#' + c.ctr), h('td', timeText(c.time)), h('td', (c.person && s.people.get(c.person)) || c.person || 'no name'), h('td', c.ok ? 'valid' : 'NOT valid'))))) : h('p', 'None.'),
-      h('h2', 'Findings'), rep.issues.length ? h('ul', rep.issues.map((i) => h('li', `${i.level}: ${i.text}`))) : h('p', 'None.'),
+      h('h2', 'Findings'), rep.issues.length ? h('ul', rep.issues.map((i) => h('li', `${rep.earlier.length ? `Trip ${i.trip}, ` : ''}${i.level}: ${i.text}`))) : h('p', 'None.'),
       h('h2', 'All records'), h('table.form', h('thead', h('tr', ['No.', 'Time', 'Event', 'Details', 'First 8 digits of the tag'].map((x) => h('th', x)))), h('tbody', rep.rows.map(({ r }) => h('tr', h('td', r.ctr), h('td', timeText(r.time)), h('td', TITLES[r.code] ?? r.event), h('td', describe(r, s.people)), h('td.mono', hex(r.tag).slice(0, 8)))))),
       h('p', { style: 'margin-top:6mm' }, 'How to check it again: open the saved log file with the seal\'s key at praaveen007.github.io/myosa-sealsense, or run dump.py from the repository. The SHA-256 value above must match the file. This is a prototype\'s report, not a legal certificate.'),
       h('p', { style: 'margin-top:14mm' }, 'Name, signature, date: ______________________________________________'));

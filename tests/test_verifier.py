@@ -91,6 +91,20 @@ rep = clock_log(T, T + 3600, T + 60)
 check("an hour of silence hidden by turning the clock back: TAMPERED", rep.verdict == "TAMPERED")
 check("first time after a restart: no false alarm", clock_log(T, 42, T + 90).verdict == "INTACT")
 
+# two trips in one log: switched off with a token, sealed again an hour later
+def two_trips(second_open, off=True):
+    x = simulate_seal.SimSeal()
+    x.log(T, "ARMED"); x.log(T + 60, "LID_LIGHT", (240, 5, 990, 0))
+    if off: x.log(T + 90, "DISARMED", (1, 0, 0, 0))
+    x.log(T + 3690, "ARMED"); x.log(T + 3750, "HEARTBEAT", (981, 0, 450, 0))
+    if second_open: x.log(T + 3760, "LID_LIGHT", (240, 5, 990, 0))
+    return x, core.parse_dump("\n".join(x.lines))[0]
+x, r = two_trips(False); rep = core.verify_log(x.device_json(), r)
+check("sealed again after a tampered trip: INTACT, and the old trip is still named", rep.verdict == "INTACT" and rep.earlier == [(0, 2, "TAMPERED")])
+x, r = two_trips(True); check("opened on the second trip: TAMPERED", core.verify_log(x.device_json(), r).verdict == "TAMPERED")
+x, r = two_trips(False, off=False); check("a new sealing without switching off hides nothing: TAMPERED", core.verify_log(x.device_json(), r).verdict == "TAMPERED")
+x, r = two_trips(False); check("a record of the first trip removed: LOG FORGED", core.verify_log(x.device_json(), r[:1] + r[2:]).verdict == "LOG FORGED")
+
 # a different seal's log
 other = simulate_seal.SimSeal(dev=0x11112222)
 simulate_seal.trip(other, 1767225600, tamper=False)

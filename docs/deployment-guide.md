@@ -96,6 +96,8 @@ Press BOOT for a moment, close the lid (or cover the light sensor and hold the s
 
 To switch it off, press "Switch the seal off" on the website under Track (with the cable or Bluetooth, in the browser that has the key), or type the line `DISARM <token>` from the dashboard. A token works only once.
 
+The website keeps the result of the trip after that, so a tampered trip still says TAMPERED. Seal it again, and the new trip gets its own verdict. The earlier trips stay in the log and are named below it.
+
 ## 9. Put it into the box
 
 Follow [box-guide.md](box-guide.md). Test everything on the table once more before you close the sensor bar.

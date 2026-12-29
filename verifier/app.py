@@ -100,6 +100,7 @@ REPORT = """
  <div><div style="color:#5b6475">ECDSA hand-over signatures</div>
   <div class="big">{{ rep.checkpoints|selectattr(1)|list|length }} / {{ rep.checkpoints|length }}</div></div>
 </div>
+{% if rep.earlier %}<div class="card"><h3>Earlier trips in this log</h3><p>{% for a, b, v in rep.earlier %}#{{ a }} to #{{ b }}: {{ v }}<br>{% endfor %}</p></div>{% endif %}
 {% if rep.issues %}<div class="card"><h3>Findings</h3><ul class="iss">
 {% for lvl, msg in rep.issues %}<li><span class="pill">{{ lvl }}</span> {{ msg }}</li>{% endfor %}</ul></div>{% endif %}
 {% if token %}<div class="card"><h3>Commands for the current chain head (#{{ head }})</h3>

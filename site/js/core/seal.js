@@ -113,8 +113,15 @@ export const formatLog = (device, recs, ckpts) => [`DEVICE ${device}`, ...recs.m
 // lastSeen: highest counter already received live; an older copy ends before it.
 export async function verify(device, recs, ckpts = new Map(), { heartbeat = 300, lastSeen = null } = {}) {
   const key = hmacKey(unhex(device.hmac_key)), dev = parseInt(device.device, 16);
-  const rep = { verdict: 'INTACT', issues: [], rows: [], firstBad: -1, checkpoints: [], code: '', opened: [], checks: 0 };
-  const add = (level, ctr, kind, text) => { rep.issues.push({ level, ctr, kind, text }); if (RANK[level] > RANK[rep.verdict]) rep.verdict = level; };
+  // One log can hold several trips: switched off with a valid token, then sealed
+  // again. The verdict is about the last trip. A forged record spoils all of them.
+  const rep = { verdict: 'INTACT', issues: [], rows: [], firstBad: -1, checkpoints: [], code: '', opened: [], checks: 0, trip: 1, earlier: [] };
+  let forged = false, trip = 'INTACT', tripFrom = recs[0]?.ctr ?? 0;
+  const add = (level, ctr, kind, text) => {
+    rep.issues.push({ level, ctr, kind, text, trip: rep.trip });
+    if (level === 'LOG FORGED') forged = true; else if (RANK[level] > RANK[trip]) trip = level;
+    rep.verdict = forged ? 'LOG FORGED' : trip;
+  };
   if (!recs.length) { add('LOG FORGED', null, 'empty', 'The log is empty'); return rep; }
 
   let prev = null, authUntil = -1, armed = false;
@@ -140,6 +147,12 @@ export async function verify(device, recs, ckpts = new Map(), { heartbeat = 300,
     if (!good) { state = 'forged'; if (rep.firstBad < 0) rep.firstBad = i; }
 
     // what physically happened
+    const sealing = r.code === EV.ARMED && !armed;
+    if (sealing && prev?.code === EV.DISARMED) {
+      rep.earlier.push({ from: tripFrom, to: prev.ctr, verdict: trip });
+      rep.trip++; rep.opened = []; trip = 'INTACT'; tripFrom = r.ctr; authUntil = -1;
+      if (!forged) rep.verdict = trip;
+    }
     if (r.code === EV.ARMED) armed = true;
     else if (r.code === EV.DISARMED) armed = false;
     else if (r.code === EV.AUTH_OPEN) authUntil = r.time + r.v[1];
@@ -154,7 +167,7 @@ export async function verify(device, recs, ckpts = new Map(), { heartbeat = 300,
     // If the clock was moved, count with what it showed before.
     const at = r.code === EV.TIME_SYNC ? oldTime(r) : r.time;
     if (armed && r.code === EV.TIME_SYNC && at >= UNSYNCED && Math.abs(r.time - at) > 60) { if (state === 'ok') state = 'alert'; add('ALERT', r.ctr, 'clock', `Record #${r.ctr}: something moved the clock by ${Math.round((r.time - at) / 60)} min`); }
-    if (armed && prev && at >= UNSYNCED && prev.time >= UNSYNCED) {
+    if (armed && !sealing && prev && at >= UNSYNCED && prev.time >= UNSYNCED) {
       const gap = at - prev.time;
       if (gap > 1.5 * heartbeat) { if (state === 'ok' || state === 'alert') state = 'tamper'; add('TAMPERED', r.ctr, 'silence', `No records for ${Math.floor(gap / 60)} min before #${r.ctr}: the seal was off or taken away`); }
       if (gap < 0) add('ALERT', r.ctr, 'clock', `Record #${r.ctr}: the clock went backwards`);
@@ -176,9 +189,12 @@ export async function verify(device, recs, ckpts = new Map(), { heartbeat = 300,
   return rep;
 }
 
+// What the log says about the trips before this one.
+export const earlierTrips = (rep) => rep.earlier.map((t, i) => `Trip ${i + 1}, records #${t.from} to #${t.to}: ${t.verdict}`);
+
 // The one line shown under the verdict.
 export function headline(rep) {
-  const first = rep.issues.find((i) => i.level === rep.verdict);
+  const first = rep.issues.find((i) => i.level === rep.verdict && (i.level === 'LOG FORGED' || i.trip === rep.trip));
   if (rep.verdict === 'INTACT') return 'Nobody opened the box, and the log was not changed.';
   return first ? first.text + '.' : '';
 }

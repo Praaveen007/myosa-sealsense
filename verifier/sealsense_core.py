@@ -193,12 +193,22 @@ class Report:
     first_bad: int = -1
     checkpoints: list = field(default_factory=list)
     code: str = ""
+    earlier: list = field(default_factory=list)   # (first record, last record, verdict) of the trips before
 
     def add(self, level, msg):
         self.issues.append((level, msg))
         rank = {"INTACT": 0, "ALERT": 1, "TAMPERED": 2, "LOG FORGED": 3}
         if rank[level] > rank[self.verdict]:
             self.verdict = level
+
+    def next_trip(self, first, last, verdict):
+        """The seal was switched off with a valid token and sealed again: the verdict is
+        about the last trip from here on. A forged record spoils all trips."""
+        self.earlier.append((first, last, verdict))
+        note = "trip %d (#%d to #%d), " % (len(self.earlier), first, last)
+        self.issues = [(l, m if l == "LOG FORGED" or m.startswith("trip ") else note + m) for l, m in self.issues]
+        if self.verdict != "LOG FORGED":
+            self.verdict = "INTACT"
 
 
 def verify_log(device: dict, recs, ckpts=None, heartbeat_s=300, last_seen=None) -> Report:
@@ -216,6 +226,8 @@ def verify_log(device: dict, recs, ckpts=None, heartbeat_s=300, last_seen=None) 
     prev_time = None
     auth_until = -1
     armed = False
+    prev_event = None
+    trip_from = recs[0].ctr if recs else 0
 
     if not recs:
         rep.add("LOG FORGED", "empty log")
@@ -249,6 +261,12 @@ def verify_log(device: dict, recs, ckpts=None, heartbeat_s=300, last_seen=None) 
             rep.first_bad = i
 
         # physical events
+        sealing = r.event == "ARMED" and not armed
+        if sealing and prev_event == "DISARMED":
+            rank = {"INTACT": 0, "ALERT": 1, "TAMPERED": 2}
+            worst = max((l for l, m in rep.issues if l in rank and not m.startswith("trip ")), key=rank.get, default="INTACT")
+            rep.next_trip(trip_from, prev_ctr, worst)
+            trip_from, auth_until = r.ctr, -1
         if r.event == "ARMED":
             armed = True
         elif r.event == "DISARMED":
@@ -277,7 +295,7 @@ def verify_log(device: dict, recs, ckpts=None, heartbeat_s=300, last_seen=None) 
         if armed and r.event == "TIME_SYNC" and at >= UNSYNCED_LIMIT and abs(r.time - at) > 60:
             status = "alert" if status == "ok" else status
             rep.add("ALERT", "record #%d: something moved the clock by %+d min" % (r.ctr, round((r.time - at) / 60)))
-        if armed and prev_time is not None and at >= UNSYNCED_LIMIT and prev_time >= UNSYNCED_LIMIT:
+        if armed and not sealing and prev_time is not None and at >= UNSYNCED_LIMIT and prev_time >= UNSYNCED_LIMIT:
             gap = at - prev_time
             if gap > 1.5 * heartbeat_s:
                 rep.add("TAMPERED", "no records for %d min before #%d: seal was off or removed" % (gap // 60, r.ctr))
@@ -294,7 +312,7 @@ def verify_log(device: dict, recs, ckpts=None, heartbeat_s=300, last_seen=None) 
             note += "  [ECDSA hand-over signature %s]" % ("valid" if ok else "INVALID")
 
         rep.rows.append((r, status, note))
-        prev_ctr, prev_tag, prev_time = r.ctr, r.tag, r.time
+        prev_ctr, prev_tag, prev_time, prev_event = r.ctr, r.tag, r.time, r.event
 
     for c in ckpts:
         if c not in {r.ctr for r in recs}:

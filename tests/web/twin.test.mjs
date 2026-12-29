@@ -143,3 +143,24 @@ test('simulation speed: two hours in well under a second', async () => {
   const s = await sealed(), t0 = performance.now(); s.t.road = 60; s.t.tick(7200e3);
   assert.ok(performance.now() - t0 < 1500, `${(performance.now() - t0).toFixed(0)} ms`);
 });
+
+test('sealed again after a tampered trip: the new trip is judged on its own', async () => {
+  const s = await sealed();
+  s.t.openLid(); s.t.tick(3000);
+  assert.equal(await s.verdict(), 'TAMPERED');
+  assert.ok(s.t.disarm(s.t.seal.token('D')));
+  assert.equal(await s.verdict(), 'TAMPERED', 'switching off hides nothing');
+  s.t.closeLid(); s.t.tick(3600e3);                       // an hour on the shelf, not watching
+  s.t.arm(); s.t.tick(5000);
+  assert.equal(s.t.state, 'INTACT');
+  let rep = await S.verify(s.t.device, s.recs, s.ckpts);
+  assert.equal(rep.verdict, 'INTACT'); assert.equal(rep.trip, 2); assert.equal(rep.earlier[0].verdict, 'TAMPERED');
+  assert.match(S.earlierTrips(rep)[0], /^Trip 1, records #0 to #\d+: TAMPERED$/);
+  s.t.openLid(); s.t.tick(3000);
+  rep = await S.verify(s.t.device, s.recs, s.ckpts);
+  assert.equal(rep.verdict, 'TAMPERED');
+  assert.match(S.headline(rep), new RegExp(`^Record #${rep.opened[0]}:`));
+  assert.ok(rep.opened[0] > rep.earlier[0].to, 'the headline is about the new trip');
+  rep = await S.verify(s.t.device, s.recs.filter((r) => r.ctr !== 1), s.ckpts);
+  assert.equal(rep.verdict, 'LOG FORGED', 'a record of the old trip may not vanish');
+});

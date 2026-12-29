@@ -36,6 +36,8 @@ def report(text, devices_file):
         raise SystemExit("Seal %s is not in %s, so its log can't be checked. Run enrol.py first." % (dev_id, devices_file))
     rep = core.verify_log(devices[dev_id], recs, ckpts)
     print("VERDICT: %s   (OLED code should read %s)" % (rep.verdict, rep.code))
+    for i, (a, b, v) in enumerate(rep.earlier):
+        print("  earlier trip %d, #%d to #%d: %s" % (i + 1, a, b, v))
     for lvl, msg in rep.issues:
         print("  [%s] %s" % (lvl, msg))
     return rep
