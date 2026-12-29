@@ -51,7 +51,7 @@ export class DemoSource {
     arm: async () => { this.twin.arm(); },
     handover: async (name) => { this.app.session.know(name); await this.twin.handover(name); },
     openWith: async (digits) => this.twin.tryCode(digits, stepOf(Date.now() / 1000)),       // the phone lives in real time, also during the trip
-    disarm: async () => { this.twin.disarm(this.twin.seal.token('D')); },
+    disarm: async () => { this.twin.disarm(this.twin.seal.token('D')); this.push(); },
   };
 }
 

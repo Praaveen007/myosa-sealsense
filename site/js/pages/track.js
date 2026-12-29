@@ -112,7 +112,7 @@ export default function track(app) {
       act.locate && h('div', btn('Sign the place', tell(msg, async () => { const p = await here(); await act.locate(p.latitude, p.longitude); return `Place signed. This device knows it to about ${Math.round(p.accuracy)} m.`; }), '.light')),
       act.openWith && h('label.field', 'Open with the code from Google Authenticator', h('div.row', { style: 'flex-wrap:nowrap' }, code, btn('Allow', tell(msg, async () => { const r = await act.openWith(code.value.replace(/\D/g, '')); code.value = ''; return answer[r] ?? r; }), '.light'))),
       h('p.small', a('#crypto/opening', 'Get the code onto your phone')),
-      act.disarm && h('div', btn('Switch the seal off', tell(msg, async () => { await act.disarm(); return 'The seal is off. The switching off is in its log too.'; }), '.light')));
+      act.disarm && !app.source.trip && h('div', btn('Switch the seal off', tell(msg, async () => { await act.disarm(); return 'The seal is off. The switching off is in its log too.'; }), '.light')));
   }
 
   // ---------------------------------------------------------------- drawing
